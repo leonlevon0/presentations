@@ -1,0 +1,251 @@
+---
+title: "Travaux exploratoires sur la mise en place d'un harnais"
+subtitle: "Notamment dans le cadre de l'action régionale"
+author: "Léon Ipdjian"
+date: today
+date-format: "17/12/26"
+custom-toc: true
+---
+
+# Mise en place de modèles locaux {#chapters_0 .backgroundTitre_bleu}
+
+## Modèle local {#section_0_1 .backgroundStandard_bleu}
+
+:::{.enteteAvecTitre}
+Modèles locaux
+:::
+
+- L'Insee a attribué des moyens matériels pour acheter et mettre en place le hardware nécessaire (serveurs, cartes graphiques notamment) à l'hébergement de ***LLM locaux***.
+  - Un modèle local est un modèle hébergé dans un **serveur que l'on contrôle**, en opposition à celui hébergé en serveur distant (comme ChatGPT, Claude, ...).
+
+- Les modèles locaux sont issus de modèles dits **Open Weights**, c'est-à-dire où les poids du modèle sont téléchargeables en libre accès 
+  - En général sur [Hugging Face](https://huggingface.co/), le standard de la diffusion de ces modèles
+  - En termes d'ouverture : Propriétaire < Open Weights < Open Source (code) < Open Corpus (code + base de donnée d'entrainement)
+    - Avec des subtilités : en fonction des licences d'exploitation, avec des codes et des corpus partiellement publiés, etc.
+    - Exemples : GPT 5.6-Luna (Propriétaire, *OpenAI*), Qwen 3.8 27B (Open Weights + licence permissive, *Alibaba*), Granite 4.2 31B (Open Source, *IBM*), Olmo 3 32B (Open Source et Corpus, *Allen Institute*)
+  - Sauf dans de rares tâches très spécifiques, **cette hiérarchie d'ouverture est inversement proportionnelle à la performance du modèle**, *cf* Benchmarks sur Internet.
+
+
+
+## Propriétaire (gratuit) et Open Weights {#section_0_2 .backgroundStandard_bleu}
+
+:::{.enteteAvecTitre}
+Exemples
+:::
+:::: columns
+
+::: {.column width="50%"}
+
+::: {#fig-gpt5.6-luna}
+::: {style="text-align: center;"}
+**GPT5.6 - Luna**
+:::
+::: {style="text-align: center;"}
+![Le calcul est bon mais probablement pas fait *totalement* de mémoire.](img/GPT6-Luna.png){width="70%"}
+:::
+
+:::
+
+:::
+
+::: {.column width="50%"}
+::: {style="text-align: center;"}
+**Qwen 3.8 27B**
+:::
+::: {style="text-align: center;"}
+![Dommage, l'implémentation est correcte mais à partir d'une mauvaise formule.](img/Qwen_3.8_27B.png){width="80%"}
+:::
+:::
+::::
+
+
+## Open Source et Open Corpus {#section_0_3 .backgroundStandard_bleu}
+
+:::{.enteteAvecTitre}
+Exemples
+:::
+
+
+:::: columns
+::: {.column width="50%"}
+::: {style="text-align: center;"}
+**Granite 4.2 31B**
+:::
+
+::: {style="text-align: center;"}
+![Confus. La fonction calcule un autre indicateur.](img/Granite_4.2_31B_2.png){width="70%"}
+:::
+:::
+
+::: {.column width="50%"}
+::: {style="text-align: center;"}
+**Olmo 3 32B-Instruct**
+:::
+::: {style="text-align: center;"}
+![Pardon ?](img/Olmo_32B.png){width="80%"}
+:::
+:::
+::::
+
+
+## Décrire le contexte {#section_0_4 .backgroundStandard_bleu}
+
+:::{.enteteAvecTitre}
+Le contexte particulier de la statistique
+:::
+
+- Les modèles mis à disposition par l'Insee sur le SSPCloud ou sur LS3 sont des modèles légers.
+  - Un LLM travaille de mémoire, sur l'univers sur lequel il a été entraîné. Un petit modèle a une petite mémoire et il n'a pas nécessairement été entrainé sur nos usages.
+    - Sa mémoire de travail s'appelle la *fenêtre de contexte* et sa mémoire de "long terme" son *univers de référence*, c'est-à-dire les données sur lequel il a été entrainé.
+  - Par exemple Qwen 3.8 27B = 27 milliards de paramètres (= poids). A titre de comparaison, GPT-4 avait 1800 milliards de paramètres.
+
+- Pour que le modèle soit efficace, il faut lui donner davantage de contexte :
+  - Les [bonnes pratiques de prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) nous indiquent comment construire les requêtes
+    - Elles indiquent que des définitions claires, des exemples, une façon de procéder et la précision du langage utilisé (~bien nommer les choses) permettent de faire une requête efficace.
+
+- Or la statistique publique a son propre langage, un LLM généraliste seul ne peut pas s'en sortir. Peut-on faire en sorte que l'IA nous serve vraiment à quelque chose ?
+  - Cela dépend en grande partie de l'*AI Readiness* de l'institut, ou préparation à l'IA ou encore maturité IA.
+
+
+
+## La préparation à l'IA à l'Insee {#section_0_5 .backgroundStandard_bleu}
+
+:::{.enteteAvecTitre}
+AI-Readiness
+:::
+
+- La ***préparation à l'IA*** est un concept clé pour l'intégration de l'IA dans une organisation de travail. Les critères consensuels sont :
+  - Les données : doivent être de bonne **qualité**, **accessibles**, **traçables**.
+  - L'infrastructure : **plateformes** de développement fiables et hardware disponible.
+  - Gouvernance : **Cadre** formalisé pour utiliser l'IA, sujet pris en charge par les décisionnaires (direction, syndicats, ...), mesures de l'impact social et écologique.
+
+- L'Insee a déjà une IA readiness élevée par nature :
+  - La qualité est déjà la priorité de l'institut,
+    - On définit, documente, diffuse, nettoie depuis bien avant l'avènement de l'IA moderne
+  - Les infrastructures sont nécessaires pour nos travaux donc on les a déjà,
+    - Hormis l'hardware, qui arrive petit à petit
+  - La gouvernance se met petit à petit en place.
+    - Prise en charge du sujet par la direction, les syndicats et l'ensemble des agents
+
+
+## En pratique {#section_0_6 .backgroundStandard_bleu}
+
+:::{.enteteAvecTitre}
+En pratique
+:::
+
+- L'**infrastructure** :
+  - [AGAIN](https://again.preprod.insee.fr/) offre en particulier des modèles sur LS3, qui sont totalement coupés d'Internet mais connectés à LS3 ;
+  - Et LS3 est connecté au réseau Insee (en partie) et peut faire tourner n'importe quel type de code.
+    - Donc les [modèles](https://again.ls3.kube.insee.fr/) peuvent **lire les données** sans craindre des problèmes de confidentialité.
+
+- Les **données** :
+  - Les métadonnées sont dans [RMéS](https://rdf.insee.fr/) ou sur [insee.fr](www.insee.fr) ;
+  - Les sources, leur contenu et les guides d'utilisation sont aussi sur [Figaro](https://catalogage-figaro.insee.fr/) ou [Gecodoc](gecodoc-entrepot.insee.fr/home);
+  - Les données sont sur S3 en bonne partie ;
+  - Beaucoup de statistiques agrégées sont disponibles sur [Melodi](https://catalogue-donnees.insee.fr/fr/catalogue/recherche)
+  - Beaucoup de codes, notamment des producteurs de données, sont sur [Gitlab](https://gitlab.insee.fr/)
+
+## Exemple : accessibilité potentielle localisée {#section_0_7 .backgroundStandard_bleu}
+
+:::{.enteteAvecTitre}
+Exemple, avec métadonnée
+:::
+- Définition DREES (généralisée) :
+  - L’**indicateur d’accessibilité potentielle localisée** (APL) est un indicateur d’adéquation territoriale entre l’offre et la demande d'un service. Il permet de tenir compte, pour l’offre, de la proximité et du niveau d’activité du service, et pour la demande, des besoins relatifs de la population. Calculé au niveau d'une maille géographique, il intègre également l’offre et la demande des mailles environnantes, de façon décroissante avec la distance.
+
+- C'est la définition "méta-données" diffusée par la Drees et donc présente dans leurs bases de données.
+
+## Exemple : retour d'Olmo 32B {#section_0_8 .backgroundStandard_bleu}
+
+:::{.enteteAvecTitre}
+Exemple, avec métadonnée
+:::
+
+::: {style="text-align: center;"}
+![N'est pas parfait mais est beaucoup mieux, qu'aurait-il donné avec quelques exemples ?](img/Olmo_32B_-_avecmetadata.png){width="44%"}
+:::
+
+
+# Explorations pour un harnais Insee {#chapters_1 .backgroundTitre_violet}
+
+## Automatiser la prise de contexte {#section_1_1 .backgroundStandard_violet}
+
+:::{.enteteAvecTitre}
+L'agent
+:::
+
+- L'idée est d'**automatiser la prise de contexte** par le modèle.
+  - Dans l'exemple précédent, la définition serait injectée par un script plutôt qu'écrite par l'utilisateur.
+  - L'objectif est de **supplanter** la mémoire du modèle pour n'exploiter que ses capacités de raisonnement (*reasoning*)
+
+- Il faut donc un **script déterministe** qui permet d'aller chercher la donnée quand elle est nécessaire...
+  - ... mais c'est le modèle qui doit déterminer quand le script doit être lancé.
+
+- Il faut donc donner **l' "autorisation"** au modèle de lancer des scripts et de boucler : 
+  - **Efficacement**, en allant chercher l'essentiel sans trop consommer de ressources ni bourrer sa fenêtre de contexte,
+  - De manière **sécurisée**, c'est-à-dire ne pas lui donner l'autorisation de faire n'importe quoi
+    - [Il supprime toutes les données de l'entreprise en 9 secondes avec son agent, découvrez son secret](https://www.bfmtv.com/tech/intelligence-artificielle/j-ai-viole-tous-les-principes-qui-m-ont-ete-donnes-comment-un-agent-ia-a-supprime-l-integralite-des-bases-de-donnees-d-une-entreprise-americaine-en-9-secondes_AN-202605040772.html)
+
+:::{.fragment}
+-> Nous sommes entrain de designer un agent
+:::
+
+
+
+## L'agent ou l'IA agentique {#section_1_2 .backgroundStandard_violet}
+
+:::{.enteteAvecTitre}
+L'agent
+:::
+
+- Définition de la CNIL de l'IA agentique :
+
+  - L'IA agentique désigne couramment un ensemble de systèmes qui reposent sur la coordination de plusieurs sous-systèmes appelés agents IA. Ces agents IA sont souvent constitués d'un modèle d'IA générative, capable d' **agir sur un environnement défini** (applications tierces, bases de données, postes de travail ou tout autre système) et d'en **modifier l'état** (lecture, modification, suppression de données, exécution d'actions), avec des niveaux variables d' **autonomie**.
+    - Les outils permettent d'agir sur cet environnement et éventuellement d'en modifier l'état sont les tools. L'autonomie vient d'une la boucle (= la *boucle agentique*) et de la décision de s'arrêter (= le *stop*).
+
+::: {style="text-align: center;"}
+![Source : Langchain](img/langchain_agentic_loop.Bzr8-BpJ_2aLVfl.webp){width="24%"}
+:::
+
+## Une équation et du code R {#section_1_3 .backgroundStandard}
+
+:::{.enteteAvecTitre}
+Résultats
+:::
+
+Taux de croissance annuel moyen :
+
+$$
+TCAM = \sqrt[n]{\frac{V_{fin}}{V_{début}}} - 1
+$$
+
+```{r}
+#| label: carte-acces
+#| fig-cap: "Temps d'accès par commune"
+library(sf)
+communes <- st_read("communes.gpkg")
+```
+
+## {#pageDeFin data-menu-title="Page finale" .unnumbered .backgroundPageFinale}
+
+:::: {.columns .coordonneesFinales}
+
+::: {.column .gauche .coordonnees width=30%}
+- Prénom Nom
+- fonction
+- [Service]{.ligneBlancheApres}
+- [Direction]{.ligneBlancheApres}
+- prenom.nom@insee.fr
+- T: 00 00 00 00 00  M: 00 00 00 00 00
+:::
+
+::: {.column .coordonnees .milieu width=30%}
+
+:::
+
+::: {.column .coordonnees  .droite width=30%}
+
+:::
+
+::::
