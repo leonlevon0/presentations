@@ -95,16 +95,16 @@ Le contexte particulier de la statistique
 :::
 
 - Les modèles mis à disposition par l'Insee sur le SSPCloud ou sur LS3 sont des modèles légers.
-  - Un LLM travaille de mémoire, sur l'univers sur lequel il a été entraîné. Un petit modèle a une petite mémoire et il n'a pas nécessairement été entrainé sur nos usages.
-    - Sa mémoire de travail s'appelle la *fenêtre de contexte* et sa mémoire de "long terme" son *univers de référence*, c'est-à-dire les données sur lequel il a été entrainé.
-  - Par exemple Qwen 3.8 27B = 27 milliards de paramètres (= poids). A titre de comparaison, GPT-4 avait 1800 milliards de paramètres.
+  - Un LLM **travaille de mémoire**, sur l'univers sur lequel il a été entraîné. Un petit modèle a une petite mémoire et il n'a pas nécessairement été entrainé sur nos usages.
+    - Sa mémoire de travail s'appelle la ***fenêtre de contexte*** et sa mémoire de "long terme" son ***univers de référence***, c'est-à-dire les données sur lequel il a été entrainé : un modèle n'en sort jamais vraiment.
+  - Par exemple Qwen4 35B-3A = 3 milliards de paramètres actifs. A titre de comparaison, (Chat)GPT-4 avait été estimé 1800 milliards de paramètres actifs.
 
 - Pour que le modèle soit efficace, il faut lui donner davantage de contexte :
-  - Les [bonnes pratiques de prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) nous indiquent comment construire les requêtes
-    - Elles indiquent que des définitions claires, des exemples, une façon de procéder et la précision du langage utilisé (~bien nommer les choses) permettent de faire une requête efficace.
+  - Les [bonnes pratiques de prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) indiquent comment construire les requêtes
+    - Elles indiquent notamment que des définitions claires (~*bien nommer*), en anglais, avec des exemples, une façon de procéder et la précision du langage utilisé permettent de faire une requête efficace.
 
-- Or la statistique publique a son propre langage, un LLM généraliste seul ne peut pas s'en sortir. Peut-on faire en sorte que l'IA nous serve vraiment à quelque chose ?
-  - Cela dépend en grande partie de l'*AI Readiness* de l'institut, ou préparation à l'IA ou encore maturité IA.
+- Or la statistique publique a son propre langage, un modèle généraliste seul ne peut pas s'en sortir. **Peut-on faire en sorte que ces modèles nous servent vraiment à quelque chose ?**
+  - Cela dépend en grande partie de l'*AI Readiness* de l'institut, ou "préparation à l'IA" ou encore "maturité IA".
 
 
 
@@ -114,9 +114,9 @@ Le contexte particulier de la statistique
 AI-Readiness
 :::
 
-- La ***préparation à l'IA*** est un concept clé pour l'intégration de l'IA dans une organisation de travail. Les critères consensuels sont :
+- L' ***AI Readiness*** est un concept qui cherche à mesurer l'intégrabilité de l'IA dans une organisation de travail. Les critères consensuels sont :
   - Les données : doivent être de bonne **qualité**, **accessibles**, **traçables**.
-  - L'infrastructure : **plateformes** de développement fiables et hardware disponible.
+  - L'infrastructure : **plateformes** de développement fiables et hardware puissant disponible.
   - Gouvernance : **Cadre** formalisé pour utiliser l'IA, sujet pris en charge par les décisionnaires (direction, syndicats, ...), mesures de l'impact social et écologique.
 
 - L'Insee a déjà une IA readiness élevée par nature :
@@ -145,6 +145,9 @@ En pratique
   - Les données sont sur S3 en bonne partie ;
   - Beaucoup de statistiques agrégées sont disponibles sur [Melodi](https://catalogue-donnees.insee.fr/fr/catalogue/recherche)
   - Beaucoup de codes, notamment des producteurs de données, sont sur [Gitlab](https://gitlab.insee.fr/)
+
+- Le comité IA de l'Insee a lancé la phase **d'expérimentation de la plateforme Again**, qui terminera dans 6 mois.
+  - Une vingtaine d'agents en font partie, dont 4-5 agents de SED.
 
 ## Exemple : accessibilité potentielle localisée {#section_0_7 .backgroundStandard_bleu}
 
@@ -175,7 +178,7 @@ Exemple, avec métadonnée
 L'agent
 :::
 
-- L'idée est d'**automatiser la prise de contexte** par le modèle.
+- L'idée est d'**automatiser la prise de contexte** par le modèle pour le rendre **autonome**.
   - Dans l'exemple précédent, la définition serait injectée par un script plutôt qu'écrite par l'utilisateur.
   - L'objectif est de **supplanter** la mémoire du modèle pour n'exploiter que ses capacités de raisonnement (*reasoning*)
 
@@ -185,10 +188,10 @@ L'agent
 - Il faut donc donner **l' "autorisation"** au modèle de lancer des scripts et de boucler : 
   - **Efficacement**, en allant chercher l'essentiel sans trop consommer de ressources ni bourrer sa fenêtre de contexte,
   - De manière **sécurisée**, c'est-à-dire ne pas lui donner l'autorisation de faire n'importe quoi
-    - [Il supprime toutes les données de l'entreprise en 9 secondes avec son agent, découvrez son secret](https://www.bfmtv.com/tech/intelligence-artificielle/j-ai-viole-tous-les-principes-qui-m-ont-ete-donnes-comment-un-agent-ia-a-supprime-l-integralite-des-bases-de-donnees-d-une-entreprise-americaine-en-9-secondes_AN-202605040772.html)
+    - [*"Oups, j'ai violé tous les principes qui m'ont été donnés". Comment un agent IA a supprimé l'intégralité des bases de données d'une entreprise américaine en 9 secondes (BFM)*](https://www.bfmtv.com/tech/intelligence-artificielle/j-ai-viole-tous-les-principes-qui-m-ont-ete-donnes-comment-un-agent-ia-a-supprime-l-integralite-des-bases-de-donnees-d-une-entreprise-americaine-en-9-secondes_AN-202605040772.html)
 
 :::{.fragment}
--> Nous sommes entrain de designer un agent
+-> Nous sommes entrain de concevoir un agent
 :::
 
 
@@ -208,24 +211,449 @@ L'agent
 ![Source : Langchain](img/langchain_agentic_loop.Bzr8-BpJ_2aLVfl.webp){width="24%"}
 :::
 
-## Une équation et du code R {#section_1_3 .backgroundStandard}
-
+## Ce que ça pourrait donner à l'Insee {#section_1_3 .backgroundStandard_violet}
 :::{.enteteAvecTitre}
-Résultats
+L'agent
 :::
 
-Taux de croissance annuel moyen :
+:::: columns
+::: {.column width="50%"}
+![ ](img/excalidraw_schema_pour_DMGC_2_.png){width="100%"}
+:::
 
-$$
-TCAM = \sqrt[n]{\frac{V_{fin}}{V_{début}}} - 1
-$$
+::: {.column width="50%"}
+- Le **harnais** = agent - modèle.
+  - C'est tout ce qui est paramétrable autour du modèle pour exploiter les capacités du modèle, ce qui transforme "la machine à mot" à l'agent
+:::
+::::
 
-```{r}
-#| label: carte-acces
-#| fig-cap: "Temps d'accès par commune"
-library(sf)
-communes <- st_read("communes.gpkg")
+
+
+
+
+## L'agent "Réponse à une question posée" {#section_1_4 .backgroundStandard_violet}
+
+:::{.enteteAvecTitre}
+Un exemple d'agent utile
+:::
+
+:::: columns
+::: {.column width="50%"}
+::: {style="text-align: center;"}
+![L'agent **question**](img/agent_question_2_.png){width="100%"}
+
+:::
+:::
+
+::: {.column width="40%"}
+Résumé du System prompt:
+  - Ton rôle est de répondre à la question posée, dans le cadre de l'Insee
+  - La question de l'utilisateur peut comporter des imprécisions, que tu te dois de corriger
+  - Tu ne fais que chercher et lire des informations partout, rien de mémoire
+  - Ne pas trouver est un résultat en soi
+  - *Instructions sur le format du fichier à écrire pour la log*
+:::
+::::
+
+
+
+
+## Exemple de réponse de l'agent, question facile {#section_1_5 .backgroundStandard_violet}
+
+:::{.enteteAvecTitre}
+L'agent question
+:::
+
+- Prompt : "Les populations légales millésimées 2023 : à quelles dates se rapportent-elles ?"
+  - Petit piège : "populations légales".
+
+- Réponse par Qwen4 (*no reasoning*) (15s) :
+  - Les populations légales millésimées 2023 correspondent à des données de population au 1er janvier 2023, établies dans les limites territoriales des communes au 1er janvier 2025. Elles ont été officiellement authentifiées par le décret n° 2025-1362 du 26 décembre 2025 et sont entrées en vigueur au 1er janvier 2026.
+  - Le terme officiel est désormais « populations de référence » ; l'Insee a remplacé l'expression « populations légales » qui était utilisée jusqu'au millésime 2021 (recommandation de l'autorité de la statistique publique).
+
+
+
+## Outils : les *tools* de cet agent {#section_1_6 .backgroundStandard_violet}
+
+:::{.enteteAvecTitre}
+Les tools de l'agent question
+:::
+
+- Des **fonctions** à la demande :
+  - *rmes_chercher*, *figaro_chercher* ou *inseefr_chercher*, fonctions déterministes pour aller chercher des données ;
+  - Un dossier spécifique pour écrire ses réponses ;
+  - C'est les ***tools***.
+
+- Beaucoup de **limitations** essentielles (de sécurité et de cadrage) :
+  - **Interdit de développer et lancer** son propre code
+    - Certaines sont dangereuses car peuvent toucher aux données ou à l'intégrité du système ( `bash`, `shell`, ...)
+    - Lui donnent un cadre et permettent de mieux comprendre son rôle
+  - **Limite du nombre** d'appels du modèle et des outils ( = *budget* ) pour réduire l'utilisation des ressources
+    - Pour éviter une consommation inutile
+    - Pour contraindre à être efficace (le modèle a "conscience" de son budget)
+
+## Outils en général {#section_1_7 .backgroundStandard_violet}
+
+:::{.enteteAvecTitre}
+Les tools
+:::
+
+- Un outil = une **fonction** + une **description** en langage naturel
+  - Le modèle ne voit que la description : elle décide de l'utiliser ou non (nom, paramètres, quand s'en servir)
+  - Un standard émerge pour les exposer : c'est le protocole **MCP** (*Model Context Protocol*)
+
+- Une gradation du risque :
+  - **Lire** : chercher dans RMéS, Figaro, insee.fr, Melodi... → risque faible : utilisation des ressources
+  - **Écrire** : produire un fichier, une log, un rapport → risque maîtrisé (dossier dédié)
+  - **Exécuter** : lancer du code R/Python → risque fort, nécessite un bac à sable (d'où LS3)
+  - **Modifier l'état** : toucher aux données, à S3, à Gitlab → validation humaine obligatoire
+    - Modifications sur S3 désactivée pour l'instant par Again !
+
+- Principe : **le moindre privilège**
+  - Chaque agent n'a que les outils strictement nécessaires à son rôle
+  - Plus un outil est puissant, plus on a besoin de garde-fous (budget, validation, log)
+
+## Un autre outil : les *skills* {#section_1_8 .backgroundStandard_violet}
+
+:::{.enteteAvecTitre}
+Les skills
+:::
+
+- Un skill = un **dossier** contenant un fichier `SKILL.md` (+ annexes)
+  - En tête du fichier : un **nom** et une **description** en langage naturel, que l'agent va lire
+  - Dans le corps : des **instructions**, une façon de procéder, des conventions, des exemples
+  - C'est un standard ouvert, repris par Opencode
+
+- Un **chargement progressif** :
+  - Le modèle ne voit au départ que la description (quelques lignes)
+  - Il charge le corps du skill seulement quand la tâche le nécessite...
+  - ... puis les documents annexes seulement s'il a besoin du détail
+  - → Beaucoup de savoir-faire disponible mais peu de place occupée dans la fenêtre de contexte
+
+- Exemples possibles à l'Insee :
+  - Appliquer le **secret statistique**, écrire du DuckDB selon la **charte LS3** (déjà fait par la DIT)
+
+---
+name: rmes-metadata
+---
+
+RMéS is Insee's metadata repository (see rdf.insee.fr). It enable users to understand what a statistical result encompasses, thereby facilitating its interpretation or reuse (Definitions, classifications, and characteristics of the data source). RMéS structures and centralizes them, ensuring the consistency of the information through identification rules. (*Tiré du courrier des stats*)
+
+A local, dated snapshot of the published part is available as a Parquet catalogue
+(one row per resource).
+
+Two commands query it, see below.
+
+[...]
+
+**How to read the output**
 ```
+Requête : niveau de vie
+Confiance : forte (score 34.2 ; écart avec le 2e : 12.5)
+1. cXXXX [concept] Niveau de vie (source : concepts ; score 34.2)
+   Le niveau de vie est égal au revenu disponible du ménage divisé par le nombre…
+2. cYYYY [concept] Unité de consommation (source : concepts ; score 21.7)
+```
+The confidance `confiance` level line will drive you to what to do next. If it is too low try to reformulate.
+*etc.*
+
+## Un harnais Open Source : Opencode {#section_1_8 .backgroundStandard_violet}
+
+:::{.enteteAvecTitre}
+Explorations pour un harnais Insee
+:::
+
+- L'**Insee a mis a récupéré** et mis à disposition un **harnais Open Source**, grandement inspiré de Claude Code. Opencode dispose de nombreux outils de base :
+  - La boucle agentique avec possibilité de paralléliser les calculs,
+  - Des fonctions de base pour lire/écrire des fichiers,
+  - Des skills pour reconnaitre son environnement et coder,
+  - Un système d'erreurs, ...
+    - Harnais paramétrable facilement : un fichier `opencode.jsonc`, un dossier `.opencode`. Une interface est embarquée également.
+
+- C'est un harnais **très généraliste** qui fait consensus aujourd'hui mais ce n'est pas le seul :
+  - Il est un peu plus complexe que *Pi*, beaucoup moins que RMéS ou Openclaw.
+
+- La DIT a également conçu **quelques outils spécifiques pour l'Insee** :
+  - Des skills pour écrire du DuckDB en intégrant la charte LS3 ;
+  - Des meta-prompts sur l'organisation de S3, ...
+
+
+## Diversité d'agents {#section_1_9 .backgroundStandard_violet}
+
+:::{.enteteAvecTitre}
+D'autres agents
+:::
+
+- Grâce à ces outils et au prompt système, on peut concevoir une multitude d'agents différents.
+  - Avec des tools, des paramètres différents.
+
+- Proposition d'agents :
+
+:::: columns
+::: {.column width="50%"}
+
+::: {style="text-align: center;"}
+![Une multitude d'agents.](img/agents.png){width="100%"}
+:::
+:::
+
+::: {.column width="50%"}
+- Le planificateur peut rédiger un plan d'action.
+- Le codeur peut développer des chaînes de calcul.
+- Le sémiologue peut définir les termes du prompt.
+- Le rédacteur peut rédiger des rapports.
+  - Le vérificateur peut vérifier la qualité et la pertinence des réponses.
+:::
+::::
+
+
+
+# L'agent persistant {#chapters_2 .backgroundTitre_jaune}
+
+
+
+
+## L'obstacle de la longueur de la tâche {#section_2_1 .backgroundStandard_jaune}
+
+:::{.enteteAvecTitre}
+L’agent persistant
+:::
+
+- Jusqu'à maintenant, les tâches en exemple étaient toutes **courtes** :
+  - Répondre à une question,
+  - Générer une fonction simple.
+
+- On voudrait demander des **tâches longues** aux agents.
+  - Par exemple, faire un rapport sur plusieurs sources, concevoir et développer une application, etc.
+  - Mais leur *fenêtre de contexte* est limitée. A l'approche de la limite, l'historique est ***compacté*** et tous les détails sont oubliés par le modèle. A partir de là, **il y a plus de chances que l'agent diverge, ne parvienne pas au bout ou commette des erreurs**.
+
+- Solution : créer un agent orchestrateur qui a le droit d'instancier d'autres agents (appelés *sous-agents*) et qui va lui même rédiger leur prompt en fonction du besoin.
+  - L'articulation de tous les agents et sous-agents entre eux est l'***architecture agentique***.
+
+![ ](img/orchestrateur_2_.png){width="25%"}
+
+## Proposition d'architecture agentique {#section_2_2 .backgroundStandard_jaune}
+
+:::{.enteteAvecTitre}
+L’agent persistant
+:::
+::: {style="text-align: center;"}
+![Une architecture possible pour écrire un rapport](img/Architecture_proposee.png){width="90%"}
+:::
+
+
+
+
+## Forces et faiblesses de cette architecture {#section_2_3 .backgroundStandard_jaune}
+
+:::{.enteteAvecTitre}
+L’agent persistant
+:::
+- Profite de la **parallélisation** offerte par Opencode.
+
+- Réduit les **risques d'erreur** par la diversité.
+  - Les petits modèles proposés sont des machines à hallucination. Le harnais est censé rattraper ces erreurs : ici, c'est par le **consensus** entre les nombreux "Question" que cela passe.
+  - Le consensus peut se construire aussi en appelant le modèle avec des paramètres différents, voire des modèles différents.
+
+- Permet de suivre la réflexion du modèle et de diagnostiquer facilement l'origine d'un éventuel problème.
+
+- Relativement adaptable : 
+  - Peut s'attaquer à l'élaboration d'un rapport (c'est l'objectif ici, voir ci-après) ;
+  - Mais aussi à des tâches plus informatiques (a servi à décortiquer l'API d'Athenes, par exemple).
+
+
+
+
+## Exemple : AU30 (1) {#section_2_4 .backgroundStandard_jaune}
+
+:::{.enteteAvecTitre}
+L’agent persistant
+:::
+
+- Premier point
+- Deuxième point
+
+
+
+## Exemple : AU30 (2) {#section_2_5 .backgroundStandard_jaune}
+
+:::{.enteteAvecTitre}
+L’agent persistant
+:::
+
+- Premier point
+- Deuxième point
+
+
+
+# Un harnais pour l'action régionale {#chapters_3 .backgroundTitre_vert}
+
+## L'IA readiness de l'action régionale {#section_3_1 .backgroundStandard_vert}
+
+:::{.enteteAvecTitre}
+Un harnais pour l’action régionale
+:::
+
+- L'*IA-readiness* pour les études de l'action régionale est probablement plus élevée dans l'institut qu'ailleurs. Les investissements et les ENT fournissent un **cadre très bien défini** pour mener une étude.
+  - Champ, indicateurs, fonctions, historique, conventions, exemples, code.
+
+- Le tout est **centralisé au travers de l'application ***Athenes*****.
+  - Athenes est peu user-friendly mais un agent IA est très persévérant.
+
+- Comment intégrer les informations relatives à une étude mère ou à un investissement ?
+  - Proposition : les compiler par l'agent lui-même en un ensemble de *skills* et de *tools*.
+    - Les *skills* auraient les informations de base avec les références aux documents (guide utilisateur, conventions, ...) si besoin de détails.
+    - Les *tools* seraient les **fonctions, souvent les packages,** associés à l'investissement ; ou bien les **fonctions générées permettant de retrouver** les valeurs de l'étude mère (voire de l'investissement si nécessaire).
+
+
+
+## Apprentissage du harnais {#section_3_6 .backgroundStandard_vert}
+
+:::{.enteteAvecTitre}
+Un harnais pour l’action régionale
+:::
+
+- Un tel harnais *apprendrait* des investissements et des ENT de l'action régionale, à un sens différent de l'apprentissage d'un modèle ou d'un humain.
+  - Plutôt à la manière d'autres harnais plus complexes, type [Hermès](https://hermesagent.com/) ou [Openclaw](https://openclaw.ai/).
+  - Chaque skill et tool compilé est **enregistré** par le harnais.
+
+- Pour aider un chargé d'études de l'action régionale à travailler sur une étude fille, proposition de deux cas d'usage :
+  - L'agent question pourrait s'armer d'un investissement (ou d'une ENT) compilé : il deviendrait un **chatbot spécialisé** sur cet environnement bien précis
+    - Plus efficace : plus rapide, plus juste
+    - Tout en se permettant d'en sortir quand nécessaire
+  - Beaucoup plus difficile : générer une **amorce** d'étude fille à partir de l'intention du chargé d'études
+
+
+
+## Exemple : l'agent question spécialisé {#section_3_7 .backgroundStandard_vert}
+
+:::{.enteteAvecTitre}
+Un harnais pour l’action régionale
+:::
+
+- Prompt : "C'est quoi un taux de mobilité différencié dans les QPV ? 
+- Réponse : 
+   - "Oui dans AU30 c'est défini comme... "
+
+
+
+## Exemple : la génération d'ébauche d'étude fille {#section_3_8 .backgroundStandard_vert}
+
+:::{.enteteAvecTitre}
+Un harnais pour l’action régionale
+:::
+
+- Premier point
+- Deuxième point
+
+
+
+
+# Benchmark le harnais {#chapters_4 .backgroundTitre_bleu}
+
+
+
+
+## Coût environnemental {#section_4_3 .backgroundStandard_bleu}
+
+:::{.enteteAvecTitre}
+Benchmark le harnais
+:::
+
+- Intégrer ou non le coût d'environnement ?
+  - Difficile, il n'est pas public ?
+
+- Benchmark le coût environnemental du lancement du modèle, très compliqué mais fourchette faisable
+  - Estimations en ligne des Wh/tok, dépend :
+    - De la mise en place du modèle (utilisation du cache notamment)
+    - Du modèle (token Qwen 3.8 >> token Qwen 4)
+    - De l'encombrement du hardware (+ encombré = + conso)
+    - De la manière de refroidir les serveurs (compter x1.3 à x1.5 apparemment)
+    - De l'instant utilisé
+      - Début de piste : un simple coefficient Wh/tok consommé par T pour le hardware en question ? En cours d'instruction mais avance peu ?
+
+## Benchmark et métrique {#section_4_5 .backgroundStandard_bleu}
+
+:::{.enteteAvecTitre}
+Faire évoluer le harnais
+:::
+
+- Benchmark les capacités du modèle pour ne pas générer de slop 
+  - Benchmark existants, présenter vite fait le principe de SWE-Bench
+  - Existe aussi chez nous :
+    - Les tickets Gitlab
+    - Mais aussi et surtout les questions/réponses des communautés intranet !!
+      - On peut imaginer aussi une liste de questions simples
+
+
+  
+
+
+## Résultats {#section_4_2 .backgroundStandard_bleu}
+
+:::{.enteteAvecTitre}
+Faire évoluer le harnais
+:::
+
+- Questions simples : très très fort pour tous les modèles
+
+- Questions complexes de l'intranet :
+  - Plus compliqué pour Qwen4 mais Qwen3.8 toujours performant
+    - Au prix de performances plus faibles (plus longues réponses, plus de conso/tok)
+
+- 
+
+# Annexe {#chapters_4 .backgroundTitre}
+
+## Erreurs {#section_3_2 .backgroundStandard_bleu}
+
+:::{.enteteAvecTitre}
+Explorations pour un harnais Insee
+:::
+
+- Zonages disponibles au niveau communal : Commune (COM_ENT), EPCI 2022,单元 urbaine, zone d'emploi, département, région, etc. 
+
+- Deuxième point
+
+## Exemple : mobilités résidentielles {#section_3_3 .backgroundStandard_violet}
+
+:::{.enteteAvecTitre}
+Explorations pour un harnais Insee
+:::
+
+- Prompt :
+  - Les changements familiaux (mise en couple, séparation, naissance, décès du conjoint) influencent-ils les déménagements vers ou hors des quartiers prioritaires de la politique de la ville ? Je voudrais les taux d'entrée et de sortie des QPV selon l'événement familial, en Pays de la Loire, comparés à la France métropolitaine.
+
+- Il est volontairement vague :
+  - Pas de source (ni fidéli, ni AU30) ;
+  - Pas de population ;
+  - Pas de millésime ;
+  - Pas d'angle clair ;
+  - Des concepts mal définis et peu précis ;
+  - Un indicateur peu précis.
+
+## Des questions pas toujours intelligentes {#section_3_4 .backgroundStandard_violet}
+
+:::{.enteteAvecTitre}
+Explorations pour un harnais Insee
+:::
+
+- **Q1**: Quelle source (nom, jeu, millésime) et quel fichier sur LS³ (chemin S3) porte les fichiers de mobilité résidentielle à l'IRIS — personnes entrant/sortant de QPV — pour la France métropolitaine, et sur quelle période (années de mobilité) ?"
+  - Mais des réponses qui rattrapent :
+    - La source qui porte la mobilité résidentielle IRIS ou QPV pour la France métropolitaine est Fidéli (Fichiers Démographiques sur les Logements et les Individus, code AAA19), assemblage de données administratives fiscales. Chaque millésime N contient la mobilité entre N et N-1 (variable mob_final = indicatrice de mobilité résidentielle en N-1, croisée avec les géolocalisations IRIS et QPV en N et N-1, iris/qpv et iris_n_1/qpv_n_1). Il n'existe pas un fichier unique « entrants/sortants de QPV » : ces personnes se repèrent dans la table Individu du millésime concerné (en S3 sous s3://confps/mad-fideli/HAB_AAA192xx_DINDIVID…/). Les millésimes 2020 à 2024 sont mis à disposition et couvrent les années de mobilité 2019 à 2023.
+
+- Et surtout, la multiplicité des questions et des modèles prend avantage de la variance pour batir un consensus entre les réponses
+
+## Défauts : Aie {#section_3_5 .backgroundStandard_violet}
+
+:::{.enteteAvecTitre}
+Explorations pour un harnais Insee
+:::
+
+- L'Iris lui colle à la peau :
+  - Chaque fois que l'infracommunal est évoqué, le modèle pense qu'on va travailler avec des Iris
+
+- Deuxième point
 
 ## {#pageDeFin data-menu-title="Page finale" .unnumbered .backgroundPageFinale}
 
