@@ -18,16 +18,33 @@ Modèles locaux
 - L'Insee a attribué des moyens matériels pour acheter et mettre en place le hardware nécessaire (serveurs, cartes graphiques notamment) à l'hébergement de ***LLM locaux***.
   - Un modèle local est un modèle hébergé dans un **serveur que l'on contrôle**, en opposition à celui hébergé en serveur distant (comme ChatGPT, Claude, ...).
 
-- Les modèles locaux sont issus de modèles dits **Open Weights**, c'est-à-dire où les poids du modèle sont téléchargeables en libre accès 
+- Les modèles locaux sont issus de modèles dits **Open Weights**, c'est-à-dire ceux qui sont téléchargeables en libre accès 
   - En général sur [Hugging Face](https://huggingface.co/), le standard de la diffusion de ces modèles
-  - En termes d'ouverture : Propriétaire < Open Weights < Open Source (code) < Open Corpus (code + base de donnée d'entrainement)
-    - Avec des subtilités : en fonction des licences d'exploitation, avec des codes et des corpus partiellement publiés, etc.
-    - Exemples : GPT 5.6-Luna (Propriétaire, *OpenAI*), Qwen 3.8 27B (Open Weights + licence permissive, *Alibaba*), Granite 4.2 31B (Open Source, *IBM*), Olmo 3 32B (Open Source et Corpus, *Allen Institute*)
-  - Sauf dans de rares tâches très spécifiques, **cette hiérarchie d'ouverture est inversement proportionnelle à la performance du modèle**, *cf* Benchmarks sur Internet.
 
 
 
-## Propriétaire (gratuit) et Open Weights {#section_0_2 .backgroundStandard_bleu}
+::: {.notes}
+C'est-à-dire qu'on peut télécharger la boîte noire finale
+:::
+
+## Logique d'ouverture des modèles {#section_0_2 .backgroundStandard_bleu}
+
+:::{.enteteAvecTitre}
+Modèles locaux
+:::
+
+| Niveau d'ouverture | Poids | Code | Corpus d'entraînement | Exemple (éditeur) |
+|:-------------------|:-----:|:----:|:---------------------:|:------------------|
+| Propriétaire       | X     | X    | X                     | GPT 5.6-Luna (*OpenAI*) |
+| Open Weights       | O     | X    | X                     | Qwen 3.8 27B (*Alibaba*) |
+| Open Source        | O     | O    | X                     | Granite 4.2 31B (*IBM*) |
+| Open Corpus        | O     | O    | O                     | Olmo 3 32B (*Allen Institute*) |
+
+
+- Avec des subtilités : licences d'exploitation, code ou corpus parfois publiés en partie, etc.
+- Sauf pour quelques tâches très spécifiques, **plus un modèle est ouvert, moins il est performant**, *cf.* benchmarks en ligne.
+
+## Propriétaire (gratuit) et Open Weights {#section_0_3 .backgroundStandard_bleu}
 
 :::{.enteteAvecTitre}
 Exemples
@@ -59,7 +76,7 @@ Exemples
 ::::
 
 
-## Open Source et Open Corpus {#section_0_3 .backgroundStandard_bleu}
+## Open Source et Open Corpus {#section_0_4 .backgroundStandard_bleu}
 
 :::{.enteteAvecTitre}
 Exemples
@@ -82,53 +99,57 @@ Exemples
 **Olmo 3 32B-Instruct**
 :::
 ::: {style="text-align: center;"}
-![Pardon ?](img/Olmo_32B.png){width="80%"}
+![Belle hallucination !](img/Olmo_32B.png){width="80%"}
 :::
 :::
 ::::
 
 
-## Décrire le contexte {#section_0_4 .backgroundStandard_bleu}
+## Décrire le contexte {#section_0_5 .backgroundStandard_bleu}
 
 :::{.enteteAvecTitre}
 Le contexte particulier de la statistique
 :::
 
-- Les modèles mis à disposition par l'Insee sur le SSPCloud ou sur LS3 sont des modèles légers.
-  - Un LLM **travaille de mémoire**, sur l'univers sur lequel il a été entraîné. Un petit modèle a une petite mémoire et il n'a pas nécessairement été entrainé sur nos usages.
-    - Sa mémoire de travail s'appelle la ***fenêtre de contexte*** et sa mémoire de "long terme" son ***univers de référence***, c'est-à-dire les données sur lequel il a été entrainé : un modèle n'en sort jamais vraiment.
-  - Par exemple Qwen4 35B-3A = 3 milliards de paramètres actifs. A titre de comparaison, (Chat)GPT-4 avait été estimé 1800 milliards de paramètres actifs.
+- Les modèles mis à disposition par l'Insee sont des modèles légers.
+  - Un LLM **travaille de mémoire**. Un petit modèle n'a pas nécessairement été entrainé sur nos usages.
+  - Sa mémoire de travail s'appelle la ***fenêtre de contexte*** et sa mémoire de "long terme" son ***univers de référence***, c'est-à-dire les données sur lequel il a été entrainé : un modèle n'en sort jamais vraiment.
+    - Par exemple Qwen4 35B-3A = 3 milliards de paramètres actifs. A titre de comparaison, (Chat)GPT-4 ~= 1800 milliards.
 
-- Pour que le modèle soit efficace, il faut lui donner davantage de contexte :
-  - Les [bonnes pratiques de prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) indiquent comment construire les requêtes
+- Pour que le modèle soit efficace, il faut lui donner [le contexte pertinent](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
+
+
+- La statistique publique a ses propres normes. **Il faut gérer la connaissance locale pour qu'un modèle soit utile.**
+  - Cela dépend en grande partie de l'*AI Readiness* de l'institut (ou en français "préparation à l'IA" ou encore "maturité IA").
+
+
+
+::: {.notes}
     - Elles indiquent notamment que des définitions claires (~*bien nommer*), en anglais, avec des exemples, une façon de procéder et la précision du langage utilisé permettent de faire une requête efficace.
+:::
 
-- Or la statistique publique a son propre langage, un modèle généraliste seul ne peut pas s'en sortir. **Peut-on faire en sorte que ces modèles nous servent vraiment à quelque chose ?**
-  - Cela dépend en grande partie de l'*AI Readiness* de l'institut, ou "préparation à l'IA" ou encore "maturité IA".
-
-
-
-## La préparation à l'IA à l'Insee {#section_0_5 .backgroundStandard_bleu}
+## La préparation à l'IA à l'Insee {#section_0_6 .backgroundStandard_bleu}
 
 :::{.enteteAvecTitre}
 AI-Readiness
 :::
 
-- L' ***AI Readiness*** est un concept qui cherche à mesurer l'intégrabilité de l'IA dans une organisation de travail. Les critères consensuels sont :
+- L' ***AI-Readiness*** est un concept qui cherche à mesurer l'intégrabilité de l'IA dans une organisation de travail. Les critères consensuels sont :
   - Les données : doivent être de bonne **qualité**, **accessibles**, **traçables**.
   - L'infrastructure : **plateformes** de développement fiables et hardware puissant disponible.
   - Gouvernance : **Cadre** formalisé pour utiliser l'IA, sujet pris en charge par les décisionnaires (direction, syndicats, ...), mesures de l'impact social et écologique.
+  - L'acceptation : l'**adhésion à l'IA** par les agents qui l'utilisent et qui en subissent les effets.
 
-- L'Insee a déjà une IA readiness élevée par nature :
-  - La qualité est déjà la priorité de l'institut,
+- L'Insee a déjà une IA readiness élevée au moins pour les **deux premiers points** :
+  - La **qualité est déjà une priorité** de l'institut,
+  - Les infrastructures sont nécessaires pour nos travaux donc on les a déjà.
+
+
+::: {.notes}
     - On définit, documente, diffuse, nettoie depuis bien avant l'avènement de l'IA moderne
-  - Les infrastructures sont nécessaires pour nos travaux donc on les a déjà,
-    - Hormis l'hardware, qui arrive petit à petit
-  - La gouvernance se met petit à petit en place.
-    - Prise en charge du sujet par la direction, les syndicats et l'ensemble des agents
+:::
 
-
-## En pratique {#section_0_6 .backgroundStandard_bleu}
+## En pratique {#section_0_7 .backgroundStandard_bleu}
 
 :::{.enteteAvecTitre}
 En pratique
@@ -141,15 +162,28 @@ En pratique
 
 - Les **données** :
   - Les métadonnées sont dans [RMéS](https://rdf.insee.fr/) ou sur [insee.fr](www.insee.fr) ;
-  - Les sources, leur contenu et les guides d'utilisation sont aussi sur [Figaro](https://catalogage-figaro.insee.fr/) ou [Gecodoc](gecodoc-entrepot.insee.fr/home);
-  - Les données sont sur S3 en bonne partie ;
-  - Beaucoup de statistiques agrégées sont disponibles sur [Melodi](https://catalogue-donnees.insee.fr/fr/catalogue/recherche)
-  - Beaucoup de codes, notamment des producteurs de données, sont sur [Gitlab](https://gitlab.insee.fr/)
+  - Les sources, leur contenu et les guides d'utilisation sont sur [Figaro](https://catalogage-figaro.insee.fr/) ou [Gecodoc](gecodoc-entrepot.insee.fr/home);
+  - Les données sont sur S3 ;
+  - Des statistiques agrégées sur [Melodi](https://catalogue-donnees.insee.fr/fr/catalogue/recherche)
+  - Beaucoup de codes sont sur [Gitlab](https://gitlab.insee.fr/)
+
+
+
+## Le projet Again et l'expérimentation {#section_0_8 .backgroundStandard_bleu}
+
+:::{.enteteAvecTitre}
+Mise en place de modèles locaux
+:::
 
 - Le comité IA de l'Insee a lancé la phase **d'expérimentation de la plateforme Again**, qui terminera dans 6 mois.
-  - Une vingtaine d'agents en font partie, dont 4-5 agents de SED.
+  - Une vingtaine d'agents en font partie, dont quelques agents de SED.
 
-## Exemple : accessibilité potentielle localisée {#section_0_7 .backgroundStandard_bleu}
+- Vision à long terme du projet Again : du **MCP pour la diffusion**, **Again pour la production** statistique 
+  - Offrir des modèles d'IA génératives en interne pour une automatisation de tâches même sur des données confidentielles. 
+  - Réflexion en cours sur l'articulation d'Again autour de l'assistant IA  pour les fonctionnaires.
+    - L'Assistant répond déjà à beaucoup de besoins (code, bureautique, traduction) mais les données Insee ne doivent pas sortir dans cet assistant d'où l'existence d'Again.
+
+## Exemple : accessibilité potentielle localisée {#section_0_9 .backgroundStandard_bleu}
 
 :::{.enteteAvecTitre}
 Exemple, avec métadonnée
@@ -157,9 +191,9 @@ Exemple, avec métadonnée
 - Définition DREES (généralisée) :
   - L’**indicateur d’accessibilité potentielle localisée** (APL) est un indicateur d’adéquation territoriale entre l’offre et la demande d'un service. Il permet de tenir compte, pour l’offre, de la proximité et du niveau d’activité du service, et pour la demande, des besoins relatifs de la population. Calculé au niveau d'une maille géographique, il intègre également l’offre et la demande des mailles environnantes, de façon décroissante avec la distance.
 
-- C'est la définition "méta-données" diffusée par la Drees et donc présente dans leurs bases de données.
+- C'est la définition type "méta-données" diffusée par la Drees.
 
-## Exemple : retour d'Olmo 32B {#section_0_8 .backgroundStandard_bleu}
+## Exemple : retour d'Olmo 32B {#section_0_10 .backgroundStandard_bleu}
 
 :::{.enteteAvecTitre}
 Exemple, avec métadonnée
@@ -178,20 +212,20 @@ Exemple, avec métadonnée
 L'agent
 :::
 
-- L'idée est d'**automatiser la prise de contexte** par le modèle pour le rendre **autonome**.
+- L'idée est d'**automatiser la prise de contexte** par le modèle.
   - Dans l'exemple précédent, la définition serait injectée par un script plutôt qu'écrite par l'utilisateur.
-  - L'objectif est de **supplanter** la mémoire du modèle pour n'exploiter que ses capacités de raisonnement (*reasoning*)
+
 
 - Il faut donc un **script déterministe** qui permet d'aller chercher la donnée quand elle est nécessaire...
   - ... mais c'est le modèle qui doit déterminer quand le script doit être lancé.
 
-- Il faut donc donner **l' "autorisation"** au modèle de lancer des scripts et de boucler : 
-  - **Efficacement**, en allant chercher l'essentiel sans trop consommer de ressources ni bourrer sa fenêtre de contexte,
-  - De manière **sécurisée**, c'est-à-dire ne pas lui donner l'autorisation de faire n'importe quoi
+- Il faut donc donner la possibilité au modèle de **lancer des scripts et de boucler** : 
+  - **Efficacement**, en allant chercher l'essentiel
+  - De manière **sécurisée**, il ne doit pas avoir droit à tout
     - [*"Oups, j'ai violé tous les principes qui m'ont été donnés". Comment un agent IA a supprimé l'intégralité des bases de données d'une entreprise américaine en 9 secondes (BFM)*](https://www.bfmtv.com/tech/intelligence-artificielle/j-ai-viole-tous-les-principes-qui-m-ont-ete-donnes-comment-un-agent-ia-a-supprime-l-integralite-des-bases-de-donnees-d-une-entreprise-americaine-en-9-secondes_AN-202605040772.html)
 
 :::{.fragment}
--> Nous sommes entrain de concevoir un agent
+-> Il s'agit de la conception d'un *agent autonome*
 :::
 
 
@@ -205,7 +239,7 @@ L'agent
 - Définition de la CNIL de l'IA agentique :
 
   - L'IA agentique désigne couramment un ensemble de systèmes qui reposent sur la coordination de plusieurs sous-systèmes appelés agents IA. Ces agents IA sont souvent constitués d'un modèle d'IA générative, capable d' **agir sur un environnement défini** (applications tierces, bases de données, postes de travail ou tout autre système) et d'en **modifier l'état** (lecture, modification, suppression de données, exécution d'actions), avec des niveaux variables d' **autonomie**.
-    - Les outils permettent d'agir sur cet environnement et éventuellement d'en modifier l'état sont les tools. L'autonomie vient d'une la boucle (= la *boucle agentique*) et de la décision de s'arrêter (= le *stop*).
+    - Les outils permettent d'agir sur cet environnement et éventuellement d'en modifier l'état sont les **tools**. L'autonomie vient d'une la boucle (= la *boucle agentique*) et de la décision de s'arrêter (= le *stop*).
 
 ::: {style="text-align: center;"}
 ![Source : Langchain](img/langchain_agentic_loop.Bzr8-BpJ_2aLVfl.webp){width="24%"}
@@ -224,12 +258,12 @@ L'agent
 ::: {.column width="50%"}
 - Le **harnais** = agent - modèle.
   - C'est tout ce qui est paramétrable autour du modèle pour exploiter les capacités du modèle, ce qui transforme "la machine à mot" à l'agent
+
+- Le harnais apporte ce que le modèle ne peut pas deviner : la **connaissance locale** et ce qui lui permet d'agir sur son environnement.
+  - Avec les outils, les garde-fous.
+
 :::
 ::::
-
-
-
-
 
 ## L'agent "Réponse à une question posée" {#section_1_4 .backgroundStandard_violet}
 
@@ -251,7 +285,7 @@ Résumé du System prompt:
   - La question de l'utilisateur peut comporter des imprécisions, que tu te dois de corriger
   - Tu ne fais que chercher et lire des informations partout, rien de mémoire
   - Ne pas trouver est un résultat en soi
-  - *Instructions sur le format du fichier à écrire pour la log*
+  - Ecris tes résultats dans un fichier
 :::
 ::::
 
@@ -271,49 +305,41 @@ L'agent question
   - Les populations légales millésimées 2023 correspondent à des données de population au 1er janvier 2023, établies dans les limites territoriales des communes au 1er janvier 2025. Elles ont été officiellement authentifiées par le décret n° 2025-1362 du 26 décembre 2025 et sont entrées en vigueur au 1er janvier 2026.
   - Le terme officiel est désormais « populations de référence » ; l'Insee a remplacé l'expression « populations légales » qui était utilisée jusqu'au millésime 2021 (recommandation de l'autorité de la statistique publique).
 
-
-
-## Outils : les *tools* de cet agent {#section_1_6 .backgroundStandard_violet}
-
-:::{.enteteAvecTitre}
-Les tools de l'agent question
-:::
-
-- Des **fonctions** à la demande :
-  - *rmes_chercher*, *figaro_chercher* ou *inseefr_chercher*, fonctions déterministes pour aller chercher des données ;
-  - Un dossier spécifique pour écrire ses réponses ;
-  - C'est les ***tools***.
-
-- Beaucoup de **limitations** essentielles (de sécurité et de cadrage) :
-  - **Interdit de développer et lancer** son propre code
-    - Certaines sont dangereuses car peuvent toucher aux données ou à l'intégrité du système ( `bash`, `shell`, ...)
-    - Lui donnent un cadre et permettent de mieux comprendre son rôle
-  - **Limite du nombre** d'appels du modèle et des outils ( = *budget* ) pour réduire l'utilisation des ressources
-    - Pour éviter une consommation inutile
-    - Pour contraindre à être efficace (le modèle a "conscience" de son budget)
-
-## Outils en général {#section_1_7 .backgroundStandard_violet}
+## Outils en général {#section_1_6 .backgroundStandard_violet}
 
 :::{.enteteAvecTitre}
 Les tools
 :::
 
 - Un outil = une **fonction** + une **description** en langage naturel
-  - Le modèle ne voit que la description : elle décide de l'utiliser ou non (nom, paramètres, quand s'en servir)
-  - Un standard émerge pour les exposer : c'est le protocole **MCP** (*Model Context Protocol*)
+  - **Le modèle ne voit que la description** : elle décide de l'utiliser ou non (nom, paramètres, quand s'en servir)
+  - Un standard pour les exposer : c'est le *fameux* protocole **MCP** (*Model Context Protocol*)
 
-- Une gradation du risque :
-  - **Lire** : chercher dans RMéS, Figaro, insee.fr, Melodi... → risque faible : utilisation des ressources
-  - **Écrire** : produire un fichier, une log, un rapport → risque maîtrisé (dossier dédié)
-  - **Exécuter** : lancer du code R/Python → risque fort, nécessite un bac à sable (d'où LS3)
-  - **Modifier l'état** : toucher aux données, à S3, à Gitlab → validation humaine obligatoire
-    - Modifications sur S3 désactivée pour l'instant par Again !
-
-- Principe : **le moindre privilège**
+- Principe pour l'agent : **le moindre privilège**
   - Chaque agent n'a que les outils strictement nécessaires à son rôle
-  - Plus un outil est puissant, plus on a besoin de garde-fous (budget, validation, log)
+  - Plus il est puissant, plus on a besoin de garde-fous (budget, validation, log)
 
-## Un autre outil : les *skills* {#section_1_8 .backgroundStandard_violet}
+
+
+## Outils : les *tools* de cet agent {#section_1_7 .backgroundStandard_violet}
+
+:::{.enteteAvecTitre}
+Les tools de l'agent question
+:::
+
+- Des **fonctions** à la demande, ici :
+  - Fonctions **déterministes** pour aller chercher des données :
+    - *rmes_chercher*, *figaro_chercher*, *melodi_chercher* ou *inseefr_chercher*.
+
+- Beaucoup de **limitations** essentielles
+  - **Interdit de développer et lancer** son propre code
+    - Sécurité : certaines sont dangereuses car peuvent toucher aux données ou à l'intégrité du système ( `bash`, `shell`, ...)
+    - Cadrage : lui donnent un cadre et permettent de mieux comprendre son rôle
+  - **Limite du nombre** d'appels du modèle et des outils ( = *budget* )
+    - Pour éviter une consommation inutile
+    - Pour contraindre à être efficace (le modèle a "conscience" de son budget)
+
+## Un type d'outil : les *skills* {#section_1_8 .backgroundStandard_violet}
 
 :::{.enteteAvecTitre}
 Les skills
@@ -322,6 +348,7 @@ Les skills
 - Un skill = un **dossier** contenant un fichier `SKILL.md` (+ annexes)
   - En tête du fichier : un **nom** et une **description** en langage naturel, que l'agent va lire
   - Dans le corps : des **instructions**, une façon de procéder, des conventions, des exemples
+    - Peut contenir des *tools* par exemple
   - C'est un standard ouvert, repris par Opencode
 
 - Un **chargement progressif** :
@@ -331,8 +358,9 @@ Les skills
   - → Beaucoup de savoir-faire disponible mais peu de place occupée dans la fenêtre de contexte
 
 - Exemples possibles à l'Insee :
-  - Appliquer le **secret statistique**, écrire du DuckDB selon la **charte LS3** (déjà fait par la DIT)
+  - Vérifier le **secret statistique**, écrire du DuckDB selon la **charte LS3** (déjà fait)
 
+## Exemple de skill{#section_1_9}
 ---
 name: rmes-metadata
 ---
@@ -354,10 +382,13 @@ Confiance : forte (score 34.2 ; écart avec le 2e : 12.5)
    Le niveau de vie est égal au revenu disponible du ménage divisé par le nombre…
 2. cYYYY [concept] Unité de consommation (source : concepts ; score 21.7)
 ```
-The confidance `confiance` level line will drive you to what to do next. If it is too low try to reformulate.
+
 *etc.*
 
-## Un harnais Open Source : Opencode {#section_1_8 .backgroundStandard_violet}
+
+
+
+## Un harnais Open Source : Opencode {#section_1_10 .backgroundStandard_violet}
 
 :::{.enteteAvecTitre}
 Explorations pour un harnais Insee
@@ -368,24 +399,24 @@ Explorations pour un harnais Insee
   - Des fonctions de base pour lire/écrire des fichiers,
   - Des skills pour reconnaitre son environnement et coder,
   - Un système d'erreurs, ...
-    - Harnais paramétrable facilement : un fichier `opencode.jsonc`, un dossier `.opencode`. Une interface est embarquée également.
+    - Harnais paramétrable facilement : un fichierde règles `opencode.jsonc`, un dossier `.opencode`. Une interface est embarquée également.
 
 - C'est un harnais **très généraliste** qui fait consensus aujourd'hui mais ce n'est pas le seul :
-  - Il est un peu plus complexe que *Pi*, beaucoup moins que RMéS ou Openclaw.
+  - Il est un peu plus complexe que *Pi*, beaucoup moins que Hermès (!= RMéS) ou Openclaw.
 
-- La DIT a également conçu **quelques outils spécifiques pour l'Insee** :
+- La DIIT a également conçu **quelques outils spécifiques pour l'Insee** :
   - Des skills pour écrire du DuckDB en intégrant la charte LS3 ;
   - Des meta-prompts sur l'organisation de S3, ...
 
 
-## Diversité d'agents {#section_1_9 .backgroundStandard_violet}
+## Diversité d'agents {#section_1_11 .backgroundStandard_violet}
 
 :::{.enteteAvecTitre}
 D'autres agents
 :::
 
 - Grâce à ces outils et au prompt système, on peut concevoir une multitude d'agents différents.
-  - Avec des tools, des paramètres différents.
+  - Avec des skills, des tools et des paramètres de modèle différents.
 
 - Proposition d'agents :
 
@@ -402,7 +433,7 @@ D'autres agents
 - Le codeur peut développer des chaînes de calcul.
 - Le sémiologue peut définir les termes du prompt.
 - Le rédacteur peut rédiger des rapports.
-  - Le vérificateur peut vérifier la qualité et la pertinence des réponses.
+- Le vérificateur peut vérifier la qualité et la pertinence de ce qui est produit
 :::
 ::::
 
@@ -423,11 +454,11 @@ L’agent persistant
   - Répondre à une question,
   - Générer une fonction simple.
 
-- On voudrait demander des **tâches longues** aux agents.
+- On voudrait à l'agent d'effectuer des **tâches longues**.
   - Par exemple, faire un rapport sur plusieurs sources, concevoir et développer une application, etc.
-  - Mais leur *fenêtre de contexte* est limitée. A l'approche de la limite, l'historique est ***compacté*** et tous les détails sont oubliés par le modèle. A partir de là, **il y a plus de chances que l'agent diverge, ne parvienne pas au bout ou commette des erreurs**.
+  - Mais leur *fenêtre de contexte* est limitée. A l'approche de la limite de tokens, l'historique est ***compacté*** et tous les détails sont oubliés par le modèle. A partir de là, **il y a plus de chances que l'agent diverge, ne parvienne pas au bout ou commette des erreurs**.
 
-- Solution : créer un agent orchestrateur qui a le droit d'instancier d'autres agents (appelés *sous-agents*) et qui va lui même rédiger leur prompt en fonction du besoin.
+- Solution : créer un agent **orchestrateur qui a le droit d'instancier d'autres agents** (appelés *sous-agents*) et qui va **même rédiger leur prompt** en fonction du besoin et lire leur sorties.
   - L'articulation de tous les agents et sous-agents entre eux est l'***architecture agentique***.
 
 ![ ](img/orchestrateur_2_.png){width="25%"}
@@ -438,8 +469,9 @@ L’agent persistant
 L’agent persistant
 :::
 ::: {style="text-align: center;"}
-![Une architecture possible pour écrire un rapport](img/Architecture_proposee.png){width="90%"}
+![Une architecture possible pour écrire un rapport](img/Architecture_proposee2.png){width="90%"}
 :::
+
 
 
 
@@ -462,39 +494,15 @@ L’agent persistant
   - Mais aussi à des tâches plus informatiques (a servi à décortiquer l'API d'Athenes, par exemple).
 
 
-
-
-## Exemple : AU30 (1) {#section_2_4 .backgroundStandard_jaune}
-
-:::{.enteteAvecTitre}
-L’agent persistant
-:::
-
-- Premier point
-- Deuxième point
-
-
-
-## Exemple : AU30 (2) {#section_2_5 .backgroundStandard_jaune}
-
-:::{.enteteAvecTitre}
-L’agent persistant
-:::
-
-- Premier point
-- Deuxième point
-
-
-
 # Un harnais pour l'action régionale {#chapters_3 .backgroundTitre_vert}
 
-## L'IA readiness de l'action régionale {#section_3_1 .backgroundStandard_vert}
+## L'AI readiness spécifique de l'action régionale {#section_3_1 .backgroundStandard_vert}
 
 :::{.enteteAvecTitre}
 Un harnais pour l’action régionale
 :::
 
-- L'*IA-readiness* pour les études de l'action régionale est probablement plus élevée dans l'institut qu'ailleurs. Les investissements et les ENT fournissent un **cadre très bien défini** pour mener une étude.
+- L'*AI-readiness* de l'action régionale est particulièrement forte. Les investissements et les ENT fournissent un **cadre très bien défini** pour mener une étude.
   - Champ, indicateurs, fonctions, historique, conventions, exemples, code.
 
 - Le tout est **centralisé au travers de l'application ***Athenes*****.
@@ -507,7 +515,7 @@ Un harnais pour l’action régionale
 
 
 
-## Apprentissage du harnais {#section_3_6 .backgroundStandard_vert}
+## Apprentissage du harnais {#section_3_2 .backgroundStandard_vert}
 
 :::{.enteteAvecTitre}
 Un harnais pour l’action régionale
@@ -525,71 +533,101 @@ Un harnais pour l’action régionale
 
 
 
-## Exemple : l'agent question spécialisé {#section_3_7 .backgroundStandard_vert}
+## Exemple : l'agent question spécialisé {#section_3_3 .backgroundStandard_vert}
 
 :::{.enteteAvecTitre}
 Un harnais pour l’action régionale
 :::
 
 - Prompt : "C'est quoi un taux de mobilité différencié dans les QPV ? 
+
 - Réponse : 
    - "Oui dans AU30 c'est défini comme... "
 
+- Démo sur l'IA 128
 
 
-## Exemple : la génération d'ébauche d'étude fille {#section_3_8 .backgroundStandard_vert}
+
+## Exemple : la génération d'ébauche d'étude fille {#section_3_4 .backgroundStandard_vert}
 
 :::{.enteteAvecTitre}
 Un harnais pour l’action régionale
 :::
 
 - Premier point
-- Deuxième point
+
+- Travaux pour mobiliser Athenes toujours en cours
+
+- Exemple sur la région Bretagne
 
 
 
 
-# Benchmark le harnais {#chapters_4 .backgroundTitre_bleu}
+# Evaluer le harnais {#chapters_4 .backgroundTitre_bleu}
 
-
-
-
-## Coût environnemental {#section_4_3 .backgroundStandard_bleu}
+## Coût environnemental (1) {#section_4_1 .backgroundStandard_bleu}
 
 :::{.enteteAvecTitre}
-Benchmark le harnais
+Evaluation du coût environnemental
 :::
+- C'est aussi un sujet connexe au harnais
+  - Un *tool* pourrait se charger d'estimer la consommation d'électricité (et l'emprunte carbone) de son utilisation
+    - A la manière de l'Assistant IA de l'état
+  - C'est aussi un élément de l'IA-readiness : elle conditionne l'acceptation de l'IA
 
-- Intégrer ou non le coût d'environnement ?
+- Intégrer ou non le coût de l'entrainement des modèles ?
   - Difficile, il n'est pas public ?
+  - "L'entraînement et 18 mois d’utilisation du modèle Mistral Large 2 ont généré 20,4 ktCO2e et 281 000 m3 d’eau consommée, soit l’équivalent de 4000 aller/retour Paris-Tokyo" - Mistral,
+  - Recherche en cours sur la *frugalité numérique*.
 
-- Benchmark le coût environnemental du lancement du modèle, très compliqué mais fourchette faisable
-  - Estimations en ligne des Wh/tok, dépend :
-    - De la mise en place du modèle (utilisation du cache notamment)
-    - Du modèle (token Qwen 3.8 >> token Qwen 4)
-    - De l'encombrement du hardware (+ encombré = + conso)
-    - De la manière de refroidir les serveurs (compter x1.3 à x1.5 apparemment)
-    - De l'instant utilisé
-      - Début de piste : un simple coefficient Wh/tok consommé par T pour le hardware en question ? En cours d'instruction mais avance peu ?
+- Benchmark le coût environnemental du lancement (=*coût d'inférence*) du modèle, très compliqué mais fourchette faisable
+  - Question du différentiel
 
-## Benchmark et métrique {#section_4_5 .backgroundStandard_bleu}
+
+
+## Coût environnemental (2) {#section_4_2 .backgroundStandard_bleu}
 
 :::{.enteteAvecTitre}
-Faire évoluer le harnais
+Evaluation du coût environnemental
 :::
 
-- Benchmark les capacités du modèle pour ne pas générer de slop 
-  - Benchmark existants, présenter vite fait le principe de SWE-Bench
-  - Existe aussi chez nous :
-    - Les tickets Gitlab
-    - Mais aussi et surtout les questions/réponses des communautés intranet !!
-      - On peut imaginer aussi une liste de questions simples
+- **Estimations** en ligne des Wh/tok, dépend :
+    - De la mise en place du modèle
+    - Du modèle (token Qwen 3.8 > token Qwen 4)
+    - De l'encombrement du hardware (+ encombré = + conso mais économies d'échelle)
+    - De la manière de refroidir les serveurs
+    - De l'instant utilisé
+      - 100 Wh/million de tokens (un entrée+sortie pour une requête Mistral 22B (estimations Microsoft) (~= 2 recharges d'ordinateur complètes ou 3h de télé)
+
+- **Une piste** du côté d'Again ? 
+  - Un simple coefficient Wh/token consommé par temporalité (jours, semaine, ...) par Again
+  - En cours d'instruction mais peu de nouvelles
 
 
-  
+## Benchmark et métrique {#section_4_3 .backgroundStandard_bleu}
+
+:::{.enteteAvecTitre}
+Evaluation des performances
+:::
+
+- Evaluer l'agent avec des tests formalisés sur des besoins réels a de multiples vertus 
+  - Vérifier que l'agent peut être utile
+  - Optimiser son utilisation en fonction des paramètres, de l'architecture
+  - Faciliter l'évolution du harnais en permettant les tests d'amélioration et de non-régression.
 
 
-## Résultats {#section_4_2 .backgroundStandard_bleu}
+- Les tests les plus courants font l'objet d'une compétition entre les différents fournisseurs de modèle
+  - Comme SWE-Bench : base de tickets *issues* de Github avec leur résolution
+  - Sont souvent rapidement *contaminés* (forme de sur-apprentissage)
+    - Certains modèles intègrent le jeu de test dans leur entrainement,
+    - D'autres sont travaillés pour réussir ces tests en particulier...
+
+- On peut s'inspirer de cette dernière métrique pour Question et Codeur
+  - On a un Gitlab avec des issues pour les développeurs,
+  - Mais aussi un forum de questions réponses -> les communautés utilisateur de Symphonie !
+
+
+## Résultats {#section_4_4 .backgroundStandard_bleu}
 
 :::{.enteteAvecTitre}
 Faire évoluer le harnais
@@ -601,11 +639,21 @@ Faire évoluer le harnais
   - Plus compliqué pour Qwen4 mais Qwen3.8 toujours performant
     - Au prix de performances plus faibles (plus longues réponses, plus de conso/tok)
 
-- 
 
-# Annexe {#chapters_4 .backgroundTitre}
 
-## Erreurs {#section_3_2 .backgroundStandard_bleu}
+
+## Pour finir {#section_4_5 .backgroundStandard_bleu}
+
+:::{.enteteAvecTitre}
+Evaluer le harnais
+:::
+
+:::{style="text-align: center;"}
+![Parfait !](img/Harnais-Q4.png){width="60%"}
+:::
+# Annexe {#chapters_5 .backgroundTitre}
+
+## Erreurs {#section_5_1 .backgroundStandard_multi}
 
 :::{.enteteAvecTitre}
 Explorations pour un harnais Insee
@@ -615,7 +663,7 @@ Explorations pour un harnais Insee
 
 - Deuxième point
 
-## Exemple : mobilités résidentielles {#section_3_3 .backgroundStandard_violet}
+## Exemple : mobilités résidentielles {#section_5_2 .backgroundStandard_multi}
 
 :::{.enteteAvecTitre}
 Explorations pour un harnais Insee
@@ -632,7 +680,7 @@ Explorations pour un harnais Insee
   - Des concepts mal définis et peu précis ;
   - Un indicateur peu précis.
 
-## Des questions pas toujours intelligentes {#section_3_4 .backgroundStandard_violet}
+## Des questions pas toujours intelligentes {#section_5_3 .backgroundStandard_multi}
 
 :::{.enteteAvecTitre}
 Explorations pour un harnais Insee
@@ -644,7 +692,7 @@ Explorations pour un harnais Insee
 
 - Et surtout, la multiplicité des questions et des modèles prend avantage de la variance pour batir un consensus entre les réponses
 
-## Défauts : Aie {#section_3_5 .backgroundStandard_violet}
+## Défauts : Aie {#section_5_4 .backgroundStandard_multi}
 
 :::{.enteteAvecTitre}
 Explorations pour un harnais Insee
@@ -660,12 +708,8 @@ Explorations pour un harnais Insee
 :::: {.columns .coordonneesFinales}
 
 ::: {.column .gauche .coordonnees width=30%}
-- Prénom Nom
-- fonction
-- [Service]{.ligneBlancheApres}
-- [Direction]{.ligneBlancheApres}
-- prenom.nom@insee.fr
-- T: 00 00 00 00 00  M: 00 00 00 00 00
+
+
 :::
 
 ::: {.column .coordonnees .milieu width=30%}
