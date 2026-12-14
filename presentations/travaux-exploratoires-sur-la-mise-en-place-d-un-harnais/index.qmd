@@ -135,14 +135,14 @@ AI-Readiness
 :::
 
 - L' ***AI-Readiness*** est un concept qui cherche à mesurer l'intégrabilité de l'IA dans une organisation de travail. Les critères consensuels sont :
-  - Les données : doivent être de bonne **qualité**, **accessibles**, **traçables**.
+  - Les données : doivent être de bonne **qualité**, **accessibles**, **traçables** voire **reproductibles**.
   - L'infrastructure : **plateformes** de développement fiables et hardware puissant disponible.
   - Gouvernance : **Cadre** formalisé pour utiliser l'IA, sujet pris en charge par les décisionnaires (direction, syndicats, ...), mesures de l'impact social et écologique.
   - L'acceptation : l'**adhésion à l'IA** par les agents qui l'utilisent et qui en subissent les effets.
 
 - L'Insee a déjà une IA readiness élevée au moins pour les **deux premiers points** :
   - La **qualité est déjà une priorité** de l'institut,
-  - Les infrastructures sont nécessaires pour nos travaux donc on les a déjà.
+  - Les infrastructures déjà sont nécessaires pour nos travaux.
 
 
 ::: {.notes}
@@ -160,7 +160,7 @@ En pratique
   - Et LS3 est connecté au réseau Insee (en partie) et peut faire tourner n'importe quel type de code.
     - Donc les [modèles](https://again.ls3.kube.insee.fr/) peuvent **lire les données** sans craindre des problèmes de confidentialité.
 
-- Les **données** :
+- Les **données** pour la connaissance locale :
   - Les métadonnées sont dans [RMéS](https://rdf.insee.fr/) ou sur [insee.fr](www.insee.fr) ;
   - Les sources, leur contenu et les guides d'utilisation sont sur [Figaro](https://catalogage-figaro.insee.fr/) ou [Gecodoc](gecodoc-entrepot.insee.fr/home);
   - Les données sont sur S3 ;
@@ -179,9 +179,15 @@ Mise en place de modèles locaux
   - Une vingtaine d'agents en font partie, dont quelques agents de SED.
 
 - Vision à long terme du projet Again : du **MCP pour la diffusion**, **Again pour la production** statistique 
-  - Offrir des modèles d'IA génératives en interne pour une automatisation de tâches même sur des données confidentielles. 
+  - Offrir des modèles d'IA génératives en interne pour une automatisation de tâches **même sur des données confidentielles**. 
   - Réflexion en cours sur l'articulation d'Again autour de l'assistant IA  pour les fonctionnaires.
     - L'Assistant répond déjà à beaucoup de besoins (code, bureautique, traduction) mais les données Insee ne doivent pas sortir dans cet assistant d'où l'existence d'Again.
+
+
+
+::: {.notes}
+C'est la toute la puissance d'Again
+:::
 
 ## Exemple : accessibilité potentielle localisée {#section_0_9 .backgroundStandard_bleu}
 
@@ -298,12 +304,16 @@ Résumé du System prompt:
 L'agent question
 :::
 
+- Démonstration en live.
+
+:::{.incremental}
 - Prompt : "Les populations légales millésimées 2023 : à quelles dates se rapportent-elles ?"
   - Petit piège : "populations légales".
 
 - Réponse par Qwen4 (*no reasoning*) (15s) :
   - Les populations légales millésimées 2023 correspondent à des données de population au 1er janvier 2023, établies dans les limites territoriales des communes au 1er janvier 2025. Elles ont été officiellement authentifiées par le décret n° 2025-1362 du 26 décembre 2025 et sont entrées en vigueur au 1er janvier 2026.
   - Le terme officiel est désormais « populations de référence » ; l'Insee a remplacé l'expression « populations légales » qui était utilisée jusqu'au millésime 2021 (recommandation de l'autorité de la statistique publique).
+:::
 
 ## Outils en général {#section_1_6 .backgroundStandard_violet}
 
@@ -502,7 +512,7 @@ L’agent persistant
 Un harnais pour l’action régionale
 :::
 
-- L'*AI-readiness* de l'action régionale est particulièrement forte. Les investissements et les ENT fournissent un **cadre très bien défini** pour mener une étude.
+- L'*AI-readiness* de l'action régionale est particulière. Les investissements et les ENT fournissent un **cadre très bien défini** pour mener une étude.
   - Champ, indicateurs, fonctions, historique, conventions, exemples, code.
 
 - Le tout est **centralisé au travers de l'application ***Athenes*****.
@@ -548,6 +558,11 @@ Un harnais pour l’action régionale
 
 
 
+- Evaluation systématique possible :
+  - Sur les questions posées dans les différentes communautés Insee (sans *skill*) :
+    - 24 questions (BPE, Fidéli, Infracommunal) avec un score de concordance moyen de 62% (pas très bon sur Infracommunal !).
+    - Souffre de l'absence de recherche sur l'intranet (pex il est incapable d'aller chercher les références sur les investissements).
+
 ## Exemple : la génération d'ébauche d'étude fille {#section_3_4 .backgroundStandard_vert}
 
 :::{.enteteAvecTitre}
@@ -558,22 +573,22 @@ Un harnais pour l’action régionale
 
 - Travaux pour mobiliser Athenes toujours en cours
 
-- Exemple sur la région Bretagne
+- Exemple sur la région Bretagne (voir pdf)
 
 
 
 
 # Evaluer le harnais {#chapters_4 .backgroundTitre_bleu}
 
-## Coût environnemental (1) {#section_4_1 .backgroundStandard_bleu}
+## Enjeux de l'évaluation du coût environnemental (1) {#section_4_1 .backgroundStandard_bleu}
 
 :::{.enteteAvecTitre}
-Evaluation du coût environnemental
+Coût environnemental 
 :::
-- C'est aussi un sujet connexe au harnais
+- C'est un sujet **connexe au harnais**
   - Un *tool* pourrait se charger d'estimer la consommation d'électricité (et l'emprunte carbone) de son utilisation
     - A la manière de l'Assistant IA de l'état
-  - C'est aussi un élément de l'IA-readiness : elle conditionne l'acceptation de l'IA
+  - C'est aussi un élément de l'IA-readiness : elle conditionne l'acceptabilité/l'acceptation de l'IA
 
 - Intégrer ou non le coût de l'entrainement des modèles ?
   - Difficile, il n'est pas public ?
@@ -581,22 +596,23 @@ Evaluation du coût environnemental
   - Recherche en cours sur la *frugalité numérique*.
 
 - Benchmark le coût environnemental du lancement (=*coût d'inférence*) du modèle, très compliqué mais fourchette faisable
-  - Question du différentiel
+  - Question du différentiel avec/sans usage
 
 
 
-## Coût environnemental (2) {#section_4_2 .backgroundStandard_bleu}
+## Enjeux de l'évaluation du coût environnemental (2) {#section_4_2 .backgroundStandard_bleu}
 
 :::{.enteteAvecTitre}
 Evaluation du coût environnemental
 :::
 
-- **Estimations** en ligne des Wh/tok, dépend :
+- Evaluation **à la tâche** préconisée par la recherche mais nécessite d'avoir déjà des tâches réalisées
+- Il existe des **estimations** en ligne des **Wh/token** mais avec des fourchettes très larges. Dépendent :
     - De la mise en place du modèle
     - Du modèle (token Qwen 3.8 > token Qwen 4)
-    - De l'encombrement du hardware (+ encombré = + conso mais économies d'échelle)
-    - De la manière de refroidir les serveurs
-    - De l'instant utilisé
+    - Du matériel et de son encombrement (avec arbitrage encombrement/utilisation)
+    - Du dispositif pour refroidir les serveurs
+    - Du moment dans la journée
       - 100 Wh/million de tokens (un entrée+sortie pour une requête Mistral 22B (estimations Microsoft) (~= 2 recharges d'ordinateur complètes ou 3h de télé)
 
 - **Une piste** du côté d'Again ? 
@@ -604,7 +620,32 @@ Evaluation du coût environnemental
   - En cours d'instruction mais peu de nouvelles
 
 
-## Benchmark et métrique {#section_4_3 .backgroundStandard_bleu}
+
+
+## Coût pour l'étude IA Bretagne {#section_4_3 .backgroundStandard_bleu}
+
+:::{.enteteAvecTitre}
+Evaluer le harnais
+:::
+
+- Durée d'activité totale : 4h43
+
+- Nombre d'appels au modèle : 1140
+  - Et 1837 appels d'outils
+
+- 2,25 Millions de **tokens d'entrée** consommés (hors cache)
+
+- 0.353 Millions de **tokens de sortie**
+
+- Plus gros agents consommateurs, ordre décroissant :
+  - (5) Rédacteurs ~ 40%,
+  - (1) Orchestrateur ~ 30%,
+  - (22) Questions ~ 20%
+  - (4) Codeur ~ 5% (Merci l'étude mère)
+  - Le reste ~ 5%
+
+
+## Benchmark et métrique {#section_4_4 .backgroundStandard_bleu}
 
 :::{.enteteAvecTitre}
 Evaluation des performances
@@ -627,7 +668,7 @@ Evaluation des performances
   - Mais aussi un forum de questions réponses -> les communautés utilisateur de Symphonie !
 
 
-## Résultats {#section_4_4 .backgroundStandard_bleu}
+## Résultats {#section_4_5 .backgroundStandard_bleu}
 
 :::{.enteteAvecTitre}
 Faire évoluer le harnais
@@ -642,7 +683,32 @@ Faire évoluer le harnais
 
 
 
-## Pour finir {#section_4_5 .backgroundStandard_bleu}
+## Tout se met petit à petit en place {.unnumbered}
+
+:::{.enteteAvecTitre}
+Conclusion et la suite
+:::
+
+- L'Insee a une **stratégie IA**, portée par le comité IA, avec deux volets :
+  - la **diffusion** : serveurs MCP;
+  - l'**usage interne** pour la production statistique, notamment avec **Again** mais aussi la future data plateforme.
+
+- Il reste à développer un **harnais** spécifique à la connaissance locale Insee.
+
+- Deux enjeux pour la suite :
+  - **Évaluer** l'agent sur des besoins utiles et réel ;
+  - **Mesurer** le **coût environnemental** de son usage.
+
+- Le rôle de l'**action régionale** :
+  - Éventuellement **contributrice**, pour construire le harnais ;
+  - Surtout **utilisatrice avancée**, avec un harnais spécialisé sur les **investissements** et les **ENT**.
+    - Développer l'exploitation d'Athenes.
+
+::: {.notes}
+Insister sur le fait que la valeur ajoutée est surtout dans l'organisation de la connaissance locale, et pas dans le choix du modèle : c'est là que l'Insee a une longueur d'avance.
+:::
+
+## Pour finir {#section_4_6 .backgroundStandard_bleu}
 
 :::{.enteteAvecTitre}
 Evaluer le harnais
