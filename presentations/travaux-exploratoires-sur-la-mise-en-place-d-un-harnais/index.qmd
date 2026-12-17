@@ -15,34 +15,43 @@ custom-toc: true
 Modèles locaux
 :::
 
+- Un modèle local est un modèle hébergé dans un **serveur que l'on contrôle**, en opposition à celui hébergé en serveur distant (comme ChatGPT, Claude, ...).
+
 - L'Insee a attribué des moyens matériels pour acheter et mettre en place le hardware nécessaire (serveurs, cartes graphiques notamment) à l'hébergement de ***LLM locaux***.
-  - Un modèle local est un modèle hébergé dans un **serveur que l'on contrôle**, en opposition à celui hébergé en serveur distant (comme ChatGPT, Claude, ...).
 
 - Les modèles locaux sont issus de modèles dits **Open Weights**, c'est-à-dire ceux qui sont téléchargeables en libre accès 
-  - En général sur [Hugging Face](https://huggingface.co/), le standard de la diffusion de ces modèles
-
+  - En général sur [Hugging Face](https://huggingface.co/), le site standard pour la diffusion de ces modèles
+  - Plus de [3 millions](https://weightspacelabs.ai/theta/) de modèles Open Weight
 
 
 ::: {.notes}
-C'est-à-dire qu'on peut télécharger la boîte noire finale
+Transition : Open Weight est souvent confondu avec Open Source dans les articles de presse par exemple mais en fait ça veut dire qu'on peut télécharger la boîte noire finale, on n'a aucune trace de la manière dont elle est construite. 
 :::
 
-## Logique d'ouverture des modèles {#section_0_2 .backgroundStandard_bleu}
+## Hiérarchie d'ouverture des modèles {#section_0_2 .backgroundStandard_bleu}
 
 :::{.enteteAvecTitre}
 Modèles locaux
 :::
 
-| Niveau d'ouverture | Poids | Code | Corpus d'entraînement | Exemple (éditeur) |
+| Niveau d'ouverture | Poids | Code | Corpus d'entraînement | Exemple (*éditeur*) |
 |:-------------------|:-----:|:----:|:---------------------:|:------------------|
-| Propriétaire       | X     | X    | X                     | GPT 5.6-Luna (*OpenAI*) |
-| Open Weights       | O     | X    | X                     | Qwen 3.8 27B (*Alibaba*) |
-| Open Source        | O     | O    | X                     | Granite 4.2 31B (*IBM*) |
-| Open Corpus        | O     | O    | O                     | Olmo 3 32B (*Allen Institute*) |
+| Propriétaire       | [Fermé]{.rouge_insee}     | [Fermé]{.rouge_insee}    | [Fermé]{.rouge_insee}                     | **GPT** 5.6-Luna (*OpenAI*) |
+| Open Weights       | [Ouvert]{.vert_insee}     | [Fermé]{.rouge_insee}    | [Fermé]{.rouge_insee}                     | **Qwen** 3.8 27B (*Alibaba*) |
+| Open Source        | [Ouvert]{.vert_insee}     | [Ouvert]{.vert_insee} | [Fermé]{.rouge_insee}                     | **Granite** 4.2 31B (*IBM*) |
+| Open Corpus        | [Ouvert]{.vert_insee}     | [Ouvert]{.vert_insee}    | [Ouvert]{.vert_insee}                     | **Olmo** 3 32B (*Allen Institute*) |
+|--------------|
+
+- Avec des subtilités
+  - licences d'exploitation
+  - code ou corpus parfois publiés en partie, etc.
+
+- Règle générale : **plus un modèle est ouvert, moins il est performant**
 
 
-- Avec des subtilités : licences d'exploitation, code ou corpus parfois publiés en partie, etc.
-- Sauf pour quelques tâches très spécifiques, **plus un modèle est ouvert, moins il est performant**, *cf.* benchmarks en ligne.
+::: {.notes}
+Transition : Et justement, je vous propose de tester humblement sur un exemple totalement pas représentatif et pas pris au hasard : générer une fonction sur un indicateur utilisé à l'Insee
+:::
 
 ## Propriétaire (gratuit) et Open Weights {#section_0_3 .backgroundStandard_bleu}
 
@@ -75,6 +84,12 @@ Exemples
 :::
 ::::
 
+::: {.notes}
+Là je vous ai mis les résultats du modèle utilisé quand on se connecte gratuitement sur ChatGPT et le modèle le plus puissant que l'Insee met à disposition (donc ChatGPT propriétaire, Qwen 3.8 27 milliards de paramètres, Open Weights) et voilà les résultats:
+...
+
+Maintenant grimpons un peu dans l'échelle d'ouverture, je suis simplement le tableau que je vous ai montré juste avant, vers un modèle Open Source...
+:::
 
 ## Open Source et Open Corpus {#section_0_4 .backgroundStandard_bleu}
 
@@ -104,49 +119,74 @@ Exemples
 :::
 ::::
 
+::: {.notes}
+
+... Donc le modèle Granite d'IBM 4.2 31 Milliards de paramètres (là on voit qu'en termes de volume du modèle on est sur des volumes comparables donc la différence ne se fait pas là dessus) c'est confus...
+
+Puis Olmo le Open tout...
+
+En fait moins le modèle est puissant, plus il a besoin d'informations à la base pour pouvoir travailler. Les informations qu'on lui fournit s'appellent le "contexte". Le contexte c'est la base de travail sur laquelle le modèle va commencer à générer la suite.
+(Le principe c'est qu'à partir de cette base de travail il va, itérativement, prédire la partie suivante, puis encore la partie suivante, etc. de manière récurrente.)
+
+L'IA est jamais totalement autonome, si on ne lui donne pas de contexte pour commencer elle ne fait rien. Et plus la qualité de cette base de travail est bonne, plus elle va être efficace, surtout si c'est un modèle léger comme celui-là et, bien sûr, ...
+:::
 
 ## Décrire le contexte {#section_0_5 .backgroundStandard_bleu}
 
 :::{.enteteAvecTitre}
-Le contexte particulier de la statistique
+Le contexte particulier de la statistique publique
 :::
 
 - Les modèles mis à disposition par l'Insee sont des modèles légers.
   - Un LLM **travaille de mémoire**. Un petit modèle n'a pas nécessairement été entrainé sur nos usages.
-  - Sa mémoire de travail s'appelle la ***fenêtre de contexte*** et sa mémoire de "long terme" son ***univers de référence***, c'est-à-dire les données sur lequel il a été entrainé : un modèle n'en sort jamais vraiment.
+  - Sa mémoire de travail (= **toute** la conversation, même les itérations précédentes) s'appelle la *fenêtre de contexte*.
+  - Sa mémoire de "long terme" est son **univers de référence**, c'est-à-dire **les données sur lequel il a été entrainé**
+    - Consensus sur le fait qu'un modèle n'en sort jamais vraiment *tout seul*.
     - Par exemple Qwen4 35B-3A = 3 milliards de paramètres actifs. A titre de comparaison, (Chat)GPT-4 ~= 1800 milliards.
 
 - Pour que le modèle soit efficace, il faut lui donner [le contexte pertinent](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
 
-
-- La statistique publique a ses propres normes. **Il faut gérer la connaissance locale pour qu'un modèle soit utile.**
-  - Cela dépend en grande partie de l'*AI Readiness* de l'institut (ou en français "préparation à l'IA" ou encore "maturité IA").
+- La statistique publique a ses propres normes. Il faut gérer la **connaissance locale** pour qu'un modèle soit utile.
+  - Ce potentiel d'utilité dépend de l'**AI Readiness** de l'institut
+      - En français "préparation à l'IA" ou encore "maturité IA".
 
 
 
 ::: {.notes}
     - Elles indiquent notamment que des définitions claires (~*bien nommer*), en anglais, avec des exemples, une façon de procéder et la précision du langage utilisé permettent de faire une requête efficace.
+
+Transition : l'AI Readiness c'est un concept ou plutôt une notion jpense à la mode dont on va sans doute entendre beaucoup parler dans les années à venir, que je vais essayer de le définir
 :::
 
-## La préparation à l'IA à l'Insee {#section_0_6 .backgroundStandard_bleu}
+## La préparation à l'IA à l'Insee : déjà avancée {#section_0_6 .backgroundStandard_bleu}
 
 :::{.enteteAvecTitre}
 AI-Readiness
 :::
 
-- L' ***AI-Readiness*** est un concept qui cherche à mesurer l'intégrabilité de l'IA dans une organisation de travail. Les critères consensuels sont :
-  - Les données : doivent être de bonne **qualité**, **accessibles**, **traçables** voire **reproductibles**.
-  - L'infrastructure : **plateformes** de développement fiables et hardware puissant disponible.
-  - Gouvernance : **Cadre** formalisé pour utiliser l'IA, sujet pris en charge par les décisionnaires (direction, syndicats, ...), mesures de l'impact social et écologique.
-  - L'acceptation : l'**adhésion à l'IA** par les agents qui l'utilisent et qui en subissent les effets.
+- L' ***AI-Readiness*** désigne l'intégrabilité de l'IA dans une organisation de travail. Les critères consensuels sont :
+  - [Les données]{.bolder} : doivent être de bonne **qualité**, **accessibles**, **traçables** voire **reproductibles**.
+  - [L'infrastructure ]{.bolder}: **plateformes** de développement fiables et matériel adéquat disponible.
+  - [Gouvernance ]{.bolder}: **Cadre** formalisé pour utiliser l'IA, sujet pris en charge par les décisionnaires (direction, ...), mesures de l'impact social et écologique.
+  - [L'acceptation ]{.bolder}: l'**adhésion à l'IA** par les agents qui l'utilisent et qui en subissent les effets (dialogue social, transparence sur les effets sur l'environnement, etc.).
 
 - L'Insee a déjà une IA readiness élevée au moins pour les **deux premiers points** :
-  - La **qualité est déjà une priorité** de l'institut,
-  - Les infrastructures déjà sont nécessaires pour nos travaux.
+  - Les infrastructures déjà sont nécessaires pour nos travaux,
+  - La **qualité est déjà une priorité** de l'institut.
+
 
 
 ::: {.notes}
-    - On définit, documente, diffuse, nettoie depuis bien avant l'avènement de l'IA moderne
+
+  - Un concept en gradient ; en gros si on a le projet d'utiliser l'IA dans une entreprise et si on veut en faire quelque chose d'exploitable il faut les ingrédients d'une espèce de recette de cuisine :
+...
+Je pense que c'est une notion assez floue encore, on peut trouver d'autres définitions sur Internet.
+...
+- Gouvernance : le cadre formalisé pour utiliser l'IA (c'est-à-dire le « mode d'emploi opérationnel » : qu'est-ce qu'on fait avec, comment on valide ses résultats, qui maintient, etc.), ce qui dépend fortement de la prise en charge ou non par les décisionnaires
+
+- Et maintenant, avis personnel :
+    - Qualité : On définit, documente, diffuse, nettoie depuis bien avant l'avènement de l'IA moderne.
+    - Et cette qualité se traduit en partie par la structure de nos données, les liens qu'ils ont entre eux et leur organisation (le terme exact c'est l'ontologie, je sais pas ce qu'on fait avec ça maintenant mais voilà je vous le dis), et cette "ontologie" se traduit surtout par...
 :::
 
 ## En pratique {#section_0_7 .backgroundStandard_bleu}
@@ -155,38 +195,49 @@ AI-Readiness
 En pratique
 :::
 
-- L'**infrastructure** :
-  - [AGAIN](https://again.preprod.insee.fr/) offre en particulier des modèles sur LS3, qui sont totalement coupés d'Internet mais connectés à LS3 ;
-  - Et LS3 est connecté au réseau Insee (en partie) et peut faire tourner n'importe quel type de code.
-    - Donc les [modèles](https://again.ls3.kube.insee.fr/) peuvent **lire les données** sans craindre des problèmes de confidentialité.
-
-- Les **données** pour la connaissance locale :
+- Les données pour la **connaissance locale** :
   - Les métadonnées sont dans [RMéS](https://rdf.insee.fr/) ou sur [insee.fr](www.insee.fr) ;
   - Les sources, leur contenu et les guides d'utilisation sont sur [Figaro](https://catalogage-figaro.insee.fr/) ou [Gecodoc](gecodoc-entrepot.insee.fr/home);
   - Les données sont sur S3 ;
   - Des statistiques agrégées sur [Melodi](https://catalogue-donnees.insee.fr/fr/catalogue/recherche)
   - Beaucoup de codes sont sur [Gitlab](https://gitlab.insee.fr/)
 
+- L'**infrastructure** :
+  - [AGAIN](https://again.preprod.insee.fr/) est le nom de la plateforme Insee de modèles sur ls3. Ils sont totalement coupés d'Internet.
+  - Mais LS3 est connecté à une partie du réseau interne de l'Insee.
+    - Donc les [modèles](https://again.ls3.kube.insee.fr/) peuvent **lire les données** sans craindre des problèmes de confidentialité de manière [souveraine]{.bolder}.
+    - **Limite** : c'est **que** Insee. Aucune discussion sur la convergence avec les SSM (pour l'instant).
+
+
+::: {.notes}
+    - Insister sur ce point fondamental qui change tout et qui fait sa force par rapport aux modèles propriétaires. Si on peut balancer des données dans Again, on peut lui faire interpréter nos données dans notre connaissance locale, or on disait tout à l'heure que c'est justement ce qui fait la qualité de la réponse d'un modèle.
+Avis personnel : ça a plus de potentiel même en termes d'efficacité que les modèles frontiers superpuissants parce-que même tout superintelligents qu'ils soient, ils ne pourront jamais se spécialiser à ce point sur notre contexte particulier. Mais bon avant d'en arriver là il faut déjà que ça marche, donc on expérimente
+:::
 
 
 ## Le projet Again et l'expérimentation {#section_0_8 .backgroundStandard_bleu}
 
 :::{.enteteAvecTitre}
-Mise en place de modèles locaux
+Expérimentation
 :::
 
 - Le comité IA de l'Insee a lancé la phase **d'expérimentation de la plateforme Again**, qui terminera dans 6 mois.
   - Une vingtaine d'agents en font partie, dont quelques agents de SED.
 
-- Vision à long terme du projet Again : du **MCP pour la diffusion**, **Again pour la production** statistique 
+- Vision à long terme du projet Again : pour la **production statistique**
   - Offrir des modèles d'IA génératives en interne pour une automatisation de tâches **même sur des données confidentielles**. 
   - Réflexion en cours sur l'articulation d'Again autour de l'assistant IA  pour les fonctionnaires.
     - L'Assistant répond déjà à beaucoup de besoins (code, bureautique, traduction) mais les données Insee ne doivent pas sortir dans cet assistant d'où l'existence d'Again.
-
+  - Indépendant de la **diffusion** des données Insee pour l'IA (par MCP).
 
 
 ::: {.notes}
-C'est la toute la puissance d'Again
+
+Le but de l'expérimentation pour l'instant c'est surtout de faire remonter les bugs, les problèmes, un retour d'expérience.
+
+Donc si je résume grossièrement, MCP pour la diffusion (ce qu'a présenté Arnaud Degorre en gros lors de la présentation sur l'évolution de l'Action Régionale), Again pour l'interne et un réflexion en cours sur son articulation avec l'Assistant pour la fonction publique. Et je vous rassure, les modèles proposés dans Again sont beaucoup plus capables que ceux de l'Assistant bien que ceux-ci soient déjà pas mal.
+
+Bon maintenant à titre de pause je vous propose de revenir à cette histoire d'accessibilité potentielle localisée et de faire un test en injectant du contexte. Le contexte, ça va être la définition Drees :
 :::
 
 ## Exemple : accessibilité potentielle localisée {#section_0_9 .backgroundStandard_bleu}
@@ -197,7 +248,12 @@ Exemple, avec métadonnée
 - Définition DREES (généralisée) :
   - L’**indicateur d’accessibilité potentielle localisée** (APL) est un indicateur d’adéquation territoriale entre l’offre et la demande d'un service. Il permet de tenir compte, pour l’offre, de la proximité et du niveau d’activité du service, et pour la demande, des besoins relatifs de la population. Calculé au niveau d'une maille géographique, il intègre également l’offre et la demande des mailles environnantes, de façon décroissante avec la distance.
 
-- C'est la définition type "méta-données" diffusée par la Drees.
+- C'est la définition type "méta-données" diffusée sur Internet par la Drees.
+
+
+::: {.notes}
+Donc en gros je copie cette définition trouvée sur Internet et je colle sur mon IA favori, c'est-à-dire le gros hallucinateur de tout à l'heure...
+:::
 
 ## Exemple : retour d'Olmo 32B {#section_0_10 .backgroundStandard_bleu}
 
@@ -206,9 +262,13 @@ Exemple, avec métadonnée
 :::
 
 ::: {style="text-align: center;"}
-![N'est pas parfait mais est beaucoup mieux, qu'aurait-il donné avec quelques exemples ?](img/Olmo_32B_-_avecmetadata.png){width="44%"}
+![N'est pas parfait mais c'est beaucoup mieux !](img/Olmo_32B_-_avecmetadata.png){width="44%"}
 :::
 
+
+::: {.notes}
+... et bien sûr, sans surprise, le rendu est bien meilleur. C'est pas parfait (on arrive en gros au résultat du modèle Open Weight Qwen 3.8 27B) en version hyper détaillée. Si on avait injecté quelques exemples nul doute qu'il aurait réussi à faire encore mieux. En fait le plus efficace, c'est de laisser le modèle aller chercher lui même ses exemples s'il en a besoin et c'est grosso modo ce dont on va parler juste après.
+:::
 
 # Explorations pour un harnais Insee {#chapters_1 .backgroundTitre_violet}
 
@@ -219,10 +279,9 @@ L'agent
 :::
 
 - L'idée est d'**automatiser la prise de contexte** par le modèle.
-  - Dans l'exemple précédent, la définition serait injectée par un script plutôt qu'écrite par l'utilisateur.
+  - Dans l'exemple précédent, on voudrait que la définition soit injectée par un script plutôt que copiée collée manuellement par l'utilisateur.
 
-
-- Il faut donc un **script déterministe** qui permet d'aller chercher la donnée quand elle est nécessaire...
+- Il faut donc un script **déterministe** qui permette d'aller chercher la donnée quand elle est nécessaire...
   - ... mais c'est le modèle qui doit déterminer quand le script doit être lancé.
 
 - Il faut donc donner la possibilité au modèle de **lancer des scripts et de boucler** : 
@@ -231,9 +290,12 @@ L'agent
     - [*"Oups, j'ai violé tous les principes qui m'ont été donnés". Comment un agent IA a supprimé l'intégralité des bases de données d'une entreprise américaine en 9 secondes (BFM)*](https://www.bfmtv.com/tech/intelligence-artificielle/j-ai-viole-tous-les-principes-qui-m-ont-ete-donnes-comment-un-agent-ia-a-supprime-l-integralite-des-bases-de-donnees-d-une-entreprise-americaine-en-9-secondes_AN-202605040772.html)
 
 :::{.fragment}
--> Il s'agit de la conception d'un *agent autonome*
+-> Il s'agit de la conception d'un *agent autonome*.
 :::
 
+::: {.notes}
+L'agent ou l'agentique dont on entend énormément parler depuis le début de cette année mais qu'on définit rarement est en fait un concept assez simple : ...
+:::
 
 
 ## L'agent ou l'IA agentique {#section_1_2 .backgroundStandard_violet}
@@ -242,13 +304,21 @@ L'agent
 L'agent
 :::
 
-- Définition de la CNIL de l'IA agentique :
+- Définition de la CNIL d'un agent IA :
 
-  - L'IA agentique désigne couramment un ensemble de systèmes qui reposent sur la coordination de plusieurs sous-systèmes appelés agents IA. Ces agents IA sont souvent constitués d'un modèle d'IA générative, capable d' **agir sur un environnement défini** (applications tierces, bases de données, postes de travail ou tout autre système) et d'en **modifier l'état** (lecture, modification, suppression de données, exécution d'actions), avec des niveaux variables d' **autonomie**.
+  - Un agent IA est constitué **d'un modèle d'IA générative**, capable d' **agir sur un environnement défini** (applications tierces, bases de données, postes de travail ou tout autre système) et d'en **modifier l'état** (lecture, modification, suppression de données, exécution d'actions), avec des niveaux variables d' **autonomie**.
     - Les outils permettent d'agir sur cet environnement et éventuellement d'en modifier l'état sont les **tools**. L'autonomie vient d'une la boucle (= la *boucle agentique*) et de la décision de s'arrêter (= le *stop*).
 
 ::: {style="text-align: center;"}
 ![Source : Langchain](img/langchain_agentic_loop.Bzr8-BpJ_2aLVfl.webp){width="24%"}
+:::
+
+::: {.notes}
+... C'est un modèle à qui on va donner la capacité d'agir sur son environnement à l'aide de scripts et en même temps de le lancer en boucle sur ses propres sorties.
+Je vous ai mis la définition de la Cnil qui me semble la plus exhaustive.
+...
+
+Donc si on transposerait ça à l'Insee, ça donne quoi, ça pourrait par exemple donner ça :
 :::
 
 ## Ce que ça pourrait donner à l'Insee {#section_1_3 .backgroundStandard_violet}
@@ -271,6 +341,14 @@ L'agent
 :::
 ::::
 
+::: {.notes}
+On parle d'harnais depuis tout à l'heure mais le harnais en gros c'est agent - modele.
+
+Et bon si on cherche à concevoir l'agent chatbot le plus basique du monde on pourrait lui donner un prompt général pour lui dire de répondre à la question de l'utilisateur quand il lui en pose une, bon la transition est peu subtile: 
+
+:::
+
+
 ## L'agent "Réponse à une question posée" {#section_1_4 .backgroundStandard_violet}
 
 :::{.enteteAvecTitre}
@@ -287,15 +365,22 @@ Un exemple d'agent utile
 
 ::: {.column width="40%"}
 Résumé du System prompt:
-  - Ton rôle est de répondre à la question posée, dans le cadre de l'Insee
-  - La question de l'utilisateur peut comporter des imprécisions, que tu te dois de corriger
+  - Tu es un agent IA, tu travailles dans le cadre de l'Insee
+  - Ton rôle est de répondre à la question
+  - *Voilà la question : \<question\>*
+  - Attention la question de l'utilisateur peut comporter des imprécisions
   - Tu ne fais que chercher et lire des informations partout, rien de mémoire
   - Ne pas trouver est un résultat en soi
-  - Ecris tes résultats dans un fichier
+  - Ecris tes résultats dans un fichier et arrête
+  
 :::
 ::::
 
+::: {.notes}
+L'ordre dans le prompt a une importance, surtout dans les petits modèles, cf les bonnes pratiques de prompt
 
+Je vous propose maintenant une petite démonstration en live
+:::
 
 
 ## Exemple de réponse de l'agent, question facile {#section_1_5 .backgroundStandard_violet}
@@ -321,7 +406,7 @@ L'agent question
 Les tools
 :::
 
-- Un outil = une **fonction** + une **description** en langage naturel
+- Un outil = une **fonction** + une **description** en français (ou une autre langue, on parle de *langage naturel*)
   - **Le modèle ne voit que la description** : elle décide de l'utiliser ou non (nom, paramètres, quand s'en servir)
   - Un standard pour les exposer : c'est le *fameux* protocole **MCP** (*Model Context Protocol*)
 
@@ -329,6 +414,9 @@ Les tools
   - Chaque agent n'a que les outils strictement nécessaires à son rôle
   - Plus il est puissant, plus on a besoin de garde-fous (budget, validation, log)
 
+::: {.notes}
+On a vu un échantillon des outils que pouvait utiliser l'agent mais comment fait-il pour savoir quels outils utiliser ? 
+:::
 
 
 ## Outils : les *tools* de cet agent {#section_1_7 .backgroundStandard_violet}
@@ -349,6 +437,11 @@ Les tools de l'agent question
     - Pour éviter une consommation inutile
     - Pour contraindre à être efficace (le modèle a "conscience" de son budget)
 
+::: {.notes}
+Transition : ça c'est les outils au sens script du terme, ça s'appelle les tools (dommage) mais ce n'est pas la seule possibilité
+:::
+
+
 ## Un type d'outil : les *skills* {#section_1_8 .backgroundStandard_violet}
 
 :::{.enteteAvecTitre}
@@ -359,7 +452,7 @@ Les skills
   - En tête du fichier : un **nom** et une **description** en langage naturel, que l'agent va lire
   - Dans le corps : des **instructions**, une façon de procéder, des conventions, des exemples
     - Peut contenir des *tools* par exemple
-  - C'est un standard ouvert, repris par Opencode
+  - C'est un standard ouvert
 
 - Un **chargement progressif** :
   - Le modèle ne voit au départ que la description (quelques lignes)
@@ -368,7 +461,7 @@ Les skills
   - → Beaucoup de savoir-faire disponible mais peu de place occupée dans la fenêtre de contexte
 
 - Exemples possibles à l'Insee :
-  - Vérifier le **secret statistique**, écrire du DuckDB selon la **charte LS3** (déjà fait)
+  - Vérifier le **secret statistique**, écrire du DuckDB selon la **charte LS3** (déjà fait)... ou **aller chercher RMéS**
 
 ## Exemple de skill{#section_1_9}
 ---
@@ -395,6 +488,9 @@ Confiance : forte (score 34.2 ; écart avec le 2e : 12.5)
 
 *etc.*
 
+::: {.notes}
+Comment on fait pour organiser tous ces outils, ces skills etc. C'est ce dont on a parlé tout à l'heure et c'est l'objet de cette présentation, c'est le harnais. Il en existe des propriétaires (Claude Code étant le plus connu) mais il existe aussi des Open Source, comme...
+:::
 
 
 
@@ -469,17 +565,19 @@ L’agent persistant
   - Mais leur *fenêtre de contexte* est limitée. A l'approche de la limite de tokens, l'historique est ***compacté*** et tous les détails sont oubliés par le modèle. A partir de là, **il y a plus de chances que l'agent diverge, ne parvienne pas au bout ou commette des erreurs**.
 
 - Solution : créer un agent **orchestrateur qui a le droit d'instancier d'autres agents** (appelés *sous-agents*) et qui va **même rédiger leur prompt** en fonction du besoin et lire leur sorties.
-  - L'articulation de tous les agents et sous-agents entre eux est l'***architecture agentique***.
+  - L'articulation de tous les agents et sous-agents entre eux est l'***architecture agentique*** ou l'***IA agentique***.
 
 ![ ](img/orchestrateur_2_.png){width="25%"}
 
 ## Proposition d'architecture agentique {#section_2_2 .backgroundStandard_jaune}
-
 :::{.enteteAvecTitre}
 L’agent persistant
 :::
+- CNIL : **L'IA agentique** désigne couramment un ensemble de systèmes qui reposent sur la coordination de plusieurs sous-systèmes appelés agents IA. 
+
+
 ::: {style="text-align: center;"}
-![Une architecture possible pour écrire un rapport](img/Architecture_proposee2.png){width="90%"}
+![Une architecture possible pour écrire un rapport](img/Architecture_proposee2.png){width="70%"}
 :::
 
 
@@ -503,6 +601,7 @@ L’agent persistant
   - Peut s'attaquer à l'élaboration d'un rapport (c'est l'objectif ici, voir ci-après) ;
   - Mais aussi à des tâches plus informatiques (a servi à décortiquer l'API d'Athenes, par exemple).
 
+- Faiblesses : moins précis qu'une architecture linéaire, résultat plus aléatoire
 
 # Un harnais pour l'action régionale {#chapters_3 .backgroundTitre_vert}
 
@@ -516,7 +615,7 @@ Un harnais pour l’action régionale
   - Champ, indicateurs, fonctions, historique, conventions, exemples, code.
 
 - Le tout est **centralisé au travers de l'application ***Athenes*****.
-  - Athenes est peu user-friendly mais un agent IA est très persévérant.
+  - Athenes est peu *user-friendly* mais un agent IA est très persévérant.
 
 - Comment intégrer les informations relatives à une étude mère ou à un investissement ?
   - Proposition : les compiler par l'agent lui-même en un ensemble de *skills* et de *tools*.
@@ -524,6 +623,12 @@ Un harnais pour l’action régionale
     - Les *tools* seraient les **fonctions, souvent les packages,** associés à l'investissement ; ou bien les **fonctions générées permettant de retrouver** les valeurs de l'étude mère (voire de l'investissement si nécessaire).
 
 
+
+
+
+::: {.notes}
+C'est moi qui appelle ça compiler
+:::
 
 ## Apprentissage du harnais {#section_3_2 .backgroundStandard_vert}
 
@@ -557,12 +662,6 @@ Un harnais pour l’action régionale
 - Démo sur l'IA 128
 
 
-
-- Evaluation systématique possible :
-  - Sur les questions posées dans les différentes communautés Insee (sans *skill*) :
-    - 24 questions (BPE, Fidéli, Infracommunal) avec un score de concordance moyen de 62% (pas très bon sur Infracommunal !).
-    - Souffre de l'absence de recherche sur l'intranet (pex il est incapable d'aller chercher les références sur les investissements).
-
 ## Exemple : la génération d'ébauche d'étude fille {#section_3_4 .backgroundStandard_vert}
 
 :::{.enteteAvecTitre}
@@ -586,18 +685,27 @@ Un harnais pour l’action régionale
 Coût environnemental 
 :::
 - C'est un sujet **connexe au harnais**
-  - Un *tool* pourrait se charger d'estimer la consommation d'électricité (et l'emprunte carbone) de son utilisation
+  - C'est une composante de l'AI-readiness : **elle conditionne l'acceptabilité/l'acceptation** de l'IA
+  - Un *tool* pourrait se charger d'estimer la **consommation d'électricité** (et par corollaire l'emprunte carbone)
     - A la manière de l'Assistant IA de l'état
-  - C'est aussi un élément de l'IA-readiness : elle conditionne l'acceptabilité/l'acceptation de l'IA
 
-- Intégrer ou non le coût de l'entrainement des modèles ?
-  - Difficile, il n'est pas public ?
-  - "L'entraînement et 18 mois d’utilisation du modèle Mistral Large 2 ont généré 20,4 ktCO2e et 281 000 m3 d’eau consommée, soit l’équivalent de 4000 aller/retour Paris-Tokyo" - Mistral,
-  - Recherche en cours sur la *frugalité numérique*.
 
-- Benchmark le coût environnemental du lancement (=*coût d'inférence*) du modèle, très compliqué mais fourchette faisable
-  - Question du différentiel avec/sans usage
+- Intégrer ou non le **coût de l'entrainement** des modèles ? Le coût du matériel ?
+  - Difficile, il est rarement public
+    - "L'entraînement et 18 mois d’utilisation du modèle Mistral Large 2 ont généré 20,4 ktCO2e et 281 000 m3 d’eau consommée, soit l’équivalent de 4000 aller/retour Paris-Tokyo" - [Mistral, janvier 2025](https://mistral.ai/fr/news/our-contribution-to-a-global-environmental-standard-for-ai/) ; [OpenAI, 9 décembre 2026 (arnaque?)](https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf)
+  - Recherche en cours sur la *frugalité numérique des LLM*.
 
+- Evaluer le coût environnemental de l'**utilisation** (=*coût d'inférence*)
+  - Compliqué mais faisable avec du travail pour donner des estimations
+  - Mais il y a aussi la question du différentiel avec/sans usage
+
+
+
+::: {.notes}
+Il faut évidemment intégrer le coût d'entrainement du modèle parce-qu'il constitue une grande part des impacts environnementaux (sans que l'on puisse dire à quel point parce-que ça dépend de la quantité d'utilisation du modèle).
+
+OpenAI ne le fait pas par exemple dans son article qui se veut référence, avec beaucoup de, je trouve, manipulations grossières (Mettent en avant la consommation par **requête** **médiane** (0.3Wh et 2 microL et contre 2.9Wh (2 minutes de télé) et 1mL d'eau par requête)
+:::
 
 
 ## Enjeux de l'évaluation du coût environnemental (2) {#section_4_2 .backgroundStandard_bleu}
@@ -608,12 +716,12 @@ Evaluation du coût environnemental
 
 - Evaluation **à la tâche** préconisée par la recherche mais nécessite d'avoir déjà des tâches réalisées
 - Il existe des **estimations** en ligne des **Wh/token** mais avec des fourchettes très larges. Dépendent :
-    - De la mise en place du modèle
-    - Du modèle (token Qwen 3.8 > token Qwen 4)
+    - De la mise en place du modèle (surtout de la *quantification* = la compression du modèle)
+    - Du modèle (1 token Qwen 3.8 nettement plus cher que 1 token Qwen 4)
     - Du matériel et de son encombrement (avec arbitrage encombrement/utilisation)
     - Du dispositif pour refroidir les serveurs
-    - Du moment dans la journée
-      - 100 Wh/million de tokens (un entrée+sortie pour une requête Mistral 22B (estimations Microsoft) (~= 2 recharges d'ordinateur complètes ou 3h de télé)
+    - Du moment dans la journée ou de l'année
+      - 42 Wh/million de tokens pour Qwen 3 32B sur un matériel haut de gamme, [*ref*](https://arxiv.org/pdf/2601.22076)
 
 - **Une piste** du côté d'Again ? 
   - Un simple coefficient Wh/token consommé par temporalité (jours, semaine, ...) par Again
@@ -622,7 +730,7 @@ Evaluation du coût environnemental
 
 
 
-## Coût pour l'étude IA Bretagne {#section_4_3 .backgroundStandard_bleu}
+## Coût pour l'ébauche IA Bretagne {#section_4_3 .backgroundStandard_bleu}
 
 :::{.enteteAvecTitre}
 Evaluer le harnais
@@ -651,13 +759,13 @@ Evaluer le harnais
 Evaluation des performances
 :::
 
-- Evaluer l'agent avec des tests formalisés sur des besoins réels a de multiples vertus 
+- **Evaluer l'agent** avec des **tests formalisés** sur des **besoins réels** a de multiples vertus 
   - Vérifier que l'agent peut être utile
   - Optimiser son utilisation en fonction des paramètres, de l'architecture
   - Faciliter l'évolution du harnais en permettant les tests d'amélioration et de non-régression.
 
 
-- Les tests les plus courants font l'objet d'une compétition entre les différents fournisseurs de modèle
+- Les tests les plus courants font l'objet d'une **compétition entre les différents fournisseurs de modèle**
   - Comme SWE-Bench : base de tickets *issues* de Github avec leur résolution
   - Sont souvent rapidement *contaminés* (forme de sur-apprentissage)
     - Certains modèles intègrent le jeu de test dans leur entrainement,
@@ -674,11 +782,21 @@ Evaluation des performances
 Faire évoluer le harnais
 :::
 
-- Questions simples : très très fort pour tous les modèles
+- Conditions de l'évaluation de "question"
+  - Seulement les skills généralistes (RMéS, Figaro, Melodi)
+  - Avec Qwen3.8 27B ou Qwen4 35B-3A avec paramètres de base (*temperature* faible, *no thinking*)
+  - Pas d'échange : on pose une question puis on regarde sa réponse.
 
-- Questions complexes de l'intranet :
-  - Plus compliqué pour Qwen4 mais Qwen3.8 toujours performant
-    - Au prix de performances plus faibles (plus longues réponses, plus de conso/tok)
+- Questions simples : traitées facilement par tous les modèles
+
+- Questions complexes des **communautés Intranet** :
+  - 23 questions issues des communautés BPE (8), Fidéli (7) et Infracommunal (6). Toutes suffisamment difficiles pour qu'un statisticien vienne poser la question aux producteurs.
+    - Qwen3.8 27B  : **14 réponses parfaitement traitées**, 3 partielles, 3 réponses hors sujet et 2 où je ne saurais pas dire
+    - Qwen4 35B-3A : **10 questions parfaitement traitées**, 3 réponses partielles, 4 réponses hors sujet, 3 bug, 2 où je ne saurais pas dire
+
+- Par ordre de difficulté croissante : (1) BPE , (2) Fidéli, (3) Infracommunal 
+  - Erreurs plutôt dues au harnais
+  - Réponses de Q4 plus rapides que Q3 (1min30 en moyenne vs 2min30) mais de moins bonne qualité
 
 
 
@@ -694,15 +812,16 @@ Conclusion et la suite
   - l'**usage interne** pour la production statistique, notamment avec **Again** mais aussi la future data plateforme.
 
 - Il reste à développer un **harnais** spécifique à la connaissance locale Insee.
+  - La plateforme de données arrive
+  - RMéS est la clé (avis personnel)
 
 - Deux enjeux pour la suite :
-  - **Évaluer** l'agent sur des besoins utiles et réel ;
-  - **Mesurer** le **coût environnemental** de son usage.
+  - **Evaluer** l'agent sur des besoins utiles et réels ;
+  - **Mesurer le coût environnemental** de son usage.
 
 - Le rôle de l'**action régionale** :
   - Éventuellement **contributrice**, pour construire le harnais ;
   - Surtout **utilisatrice avancée**, avec un harnais spécialisé sur les **investissements** et les **ENT**.
-    - Développer l'exploitation d'Athenes.
 
 ::: {.notes}
 Insister sur le fait que la valeur ajoutée est surtout dans l'organisation de la connaissance locale, et pas dans le choix du modèle : c'est là que l'Insee a une longueur d'avance.
@@ -725,11 +844,24 @@ Evaluer le harnais
 Explorations pour un harnais Insee
 :::
 
-- Zonages disponibles au niveau communal : Commune (COM_ENT), EPCI 2022,单元 urbaine, zone d'emploi, département, région, etc. 
+- Zonages disponibles au niveau communal : Commune (COM_ENT), EPCI 2022, 单元 urbaine, zone d'emploi, département, région, etc. 
 
-- Deuxième point
+- ...
 
-## Exemple : mobilités résidentielles {#section_5_2 .backgroundStandard_multi}
+
+## Des questions pas toujours intelligentes {#section_5_2 .backgroundStandard_multi}
+
+:::{.enteteAvecTitre}
+Explorations pour un harnais Insee
+:::
+
+- **Q1**: Quelle source (nom, jeu, millésime) et quel fichier sur LS³ (chemin S3) porte les fichiers de mobilité résidentielle à l'IRIS — personnes entrant/sortant de QPV — pour la France métropolitaine, et sur quelle période (années de mobilité) ?"
+  - Mais des réponses qui rattrapent :
+    - La source qui porte la mobilité résidentielle IRIS ou QPV pour la France métropolitaine est Fidéli (Fichiers Démographiques sur les Logements et les Individus, code AAA19), assemblage de données administratives fiscales. Chaque millésime N contient la mobilité entre N et N-1 (variable mob_final = indicatrice de mobilité résidentielle en N-1, croisée avec les géolocalisations IRIS et QPV en N et N-1, iris/qpv et iris_n_1/qpv_n_1). Il n'existe pas un fichier unique « entrants/sortants de QPV » : ces personnes se repèrent dans la table Individu du millésime concerné (en S3 sous s3://confps/mad-fideli/HAB_AAA192xx_DINDIVID…/). Les millésimes 2020 à 2024 sont mis à disposition et couvrent les années de mobilité 2019 à 2023.
+
+- Et surtout, la multiplicité des questions et des modèles prend avantage de la variance pour batir un consensus entre les réponses
+
+## Exemple : mobilités résidentielles {#section_5_3 .backgroundStandard_multi}
 
 :::{.enteteAvecTitre}
 Explorations pour un harnais Insee
@@ -746,28 +878,19 @@ Explorations pour un harnais Insee
   - Des concepts mal définis et peu précis ;
   - Un indicateur peu précis.
 
-## Des questions pas toujours intelligentes {#section_5_3 .backgroundStandard_multi}
+
+
+## Corpus d'entrainement Dolma 3 (AllenAI) {#section_5_4 .backgroundStandard_multi}
 
 :::{.enteteAvecTitre}
-Explorations pour un harnais Insee
+Annexe
 :::
 
-- **Q1**: Quelle source (nom, jeu, millésime) et quel fichier sur LS³ (chemin S3) porte les fichiers de mobilité résidentielle à l'IRIS — personnes entrant/sortant de QPV — pour la France métropolitaine, et sur quelle période (années de mobilité) ?"
-  - Mais des réponses qui rattrapent :
-    - La source qui porte la mobilité résidentielle IRIS ou QPV pour la France métropolitaine est Fidéli (Fichiers Démographiques sur les Logements et les Individus, code AAA19), assemblage de données administratives fiscales. Chaque millésime N contient la mobilité entre N et N-1 (variable mob_final = indicatrice de mobilité résidentielle en N-1, croisée avec les géolocalisations IRIS et QPV en N et N-1, iris/qpv et iris_n_1/qpv_n_1). Il n'existe pas un fichier unique « entrants/sortants de QPV » : ces personnes se repèrent dans la table Individu du millésime concerné (en S3 sous s3://confps/mad-fideli/HAB_AAA192xx_DINDIVID…/). Les millésimes 2020 à 2024 sont mis à disposition et couvrent les années de mobilité 2019 à 2023.
+![](img/Dolma3.png){width="50%"}
 
-- Et surtout, la multiplicité des questions et des modèles prend avantage de la variance pour batir un consensus entre les réponses
+[Lien vers la documentation](https://allenai.org/blog/dolma-3-trillion-tokens-open-llm-corpus-9a0ff4b8da64)
 
-## Défauts : Aie {#section_5_4 .backgroundStandard_multi}
-
-:::{.enteteAvecTitre}
-Explorations pour un harnais Insee
-:::
-
-- L'Iris lui colle à la peau :
-  - Chaque fois que l'infracommunal est évoqué, le modèle pense qu'on va travailler avec des Iris
-
-- Deuxième point
+- [auto-ontology](https://github.com/NVIDIA/auto-ontology)
 
 ## {#pageDeFin data-menu-title="Page finale" .unnumbered .backgroundPageFinale}
 
